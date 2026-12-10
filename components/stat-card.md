@@ -1,10 +1,10 @@
 # 状态统计卡 DdStatCard
 
-> 六变体渐变统计卡（primary/accent/success/warning/error/neutral），大号数值 + 可选趋势（↑/↓%）+ 底部插槽，点击触发 click。
+> 八变体渐变统计卡（primary/accent/success/warning/error/info/vip/neutral），大号数值 + 可选趋势（↑/↓%）+ 底部插槽，点击触发 click。
 
 ## 介绍
 
-DdStatCard 用于 KPI 仪表盘与状态概览，以大号白色数字承载核心指标。六种渐变变体支持语义编码（primary=金色、accent=蓝色等），`trend` 配合 `trendValue` 展示涨跌趋势，`footer` 插槽提供对比上下文。点击有缩放反馈并触发事件。
+DdStatCard 用于 KPI 仪表盘与状态概览，以大号白色数字承载核心指标。八种渐变变体支持语义编码（primary=金色、accent=蓝色、info=青色、vip=紫色等），`trend` 配合 `trendValue` 展示涨跌趋势，`footer` 插槽提供对比上下文。点击有缩放反馈并触发事件。
 
 ## 代码演示
 
@@ -54,7 +54,7 @@ DdStatCard 用于 KPI 仪表盘与状态概览，以大号白色数字承载核�
 
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
-| variant | 渐变变体 | `'primary' \| 'success' \| 'warning' \| 'error' \| 'accent' \| 'neutral'` | `'primary'` |
+| variant | 渐变变体 | `'primary' \| 'success' \| 'warning' \| 'error' \| 'accent' \| 'neutral' \| 'info' \| 'vip'` | `'primary'` |
 | trend | 趋势方向 | `'none' \| 'up' \| 'down'` | `'none'` |
 | title | 标签文字 | `string` | `''` |
 | value | 主数值 | `string \| number` | `''` |
@@ -80,7 +80,7 @@ DdStatCard 用于 KPI 仪表盘与状态概览，以大号白色数字承载核�
 ::: tip 最佳实践
 - 用于 KPI 仪表盘时配合横向滚动或换行布局。
 - 大号数值搭配简短标签。
-- 使用语义变体进行分类编码（primary=金色、accent=蓝色等）。
+- 使用语义变体进行分类编码（primary=金色、accent=蓝色、info=青色、vip=紫色等）。
 - 有数据时展示趋势百分比，通过 `footer` 插槽提供对比上下文。
 :::
 

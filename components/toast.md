@@ -1,6 +1,6 @@
 # 轻提示 DdToast
 
-> 毛玻璃胶囊（圆角 var(--radius-full)）+ 语义色图标，loading 类型不自动关闭，pointer-events none，默认居中，默认时长 2000ms。
+> 深色毛玻璃卡片（圆角 var(--radius-xl)）+ 语义色图标；纯文字提示为紧凑胶囊，loading 类型不自动关闭，pointer-events none，默认居中，默认时长 2000ms。
 
 ## 介绍
 

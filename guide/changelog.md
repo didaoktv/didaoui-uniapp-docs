@@ -4,6 +4,23 @@
 
 ---
 
+## v2.18.0
+
+发布日期：2026-12-10
+
+### ✨ 新增 / 组件增强
+
+- `dd-card` 新增 `activeGlow`（gold/blue/success/warning/error/info/vip 七色发光，走 `--dd-shadow-glow-*-lg` 主题变量）、`full` 通栏铺满、`disabled` 禁用交互、`index` 列表索引透传、`customClass`/`customStyle` 根节点自定义。
+- `dd-card` 新增 `head-click` / `body-click` / `foot-click` 分区点击事件，回传 `{ index, event }`；原 `click` 保持 `Event` 签名不变，分区点击不冒泡到整体 `click`。
+- `dd-stat-card` 新增 `info`（青）/ `vip`（紫）两个渐变变体，与首页 Bento 快捷入口色位对齐。
+
+### 💄 视觉调整
+
+- `dd-card` 默认内边距整体收紧一档：header/body/footer 上下 12px / 左右 16px，`padding` 档位同步下调为 `sm` 8px / `md` 12px / `lg` 16px；`hover` 永久上浮态（4rpx）与按压反馈（2rpx）分离，过渡仅保留 transform/box-shadow/border-color。
+- `dd-toast` 改为深色毛玻璃卡片（圆角 `radius-xl`），纯文字提示为紧凑胶囊；修复语义色图标被 `dd-icon` 默认行内 `color: inherit` 覆盖的问题（改走 `color` 属性传色），loading spinner 改为白色半透明轨道 + 主色顶部弧线。
+
+---
+
 ## v2.17.0
 
 发布日期：2026-11-27
