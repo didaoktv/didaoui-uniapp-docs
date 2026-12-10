@@ -12,7 +12,7 @@
     "preview": "vitepress preview --port 5273"
   },
   "dependencies": {
-    "@didaoktv/didaoui-uniapp": "^2.17.1",
+    "@didaoktv/didaoui-uniapp": "^2.18.0",
     "vue": "^3.4.0"
   },
   "devDependencies": {
