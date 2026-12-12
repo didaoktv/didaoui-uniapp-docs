@@ -4,6 +4,16 @@
 
 ---
 
+## v2.19.1
+
+发布日期：2026-12-12
+
+### 📝 文档
+
+- `llms.txt` 补充 `dd-button` 的 `openType` 开放能力透传与 `requestSubscribeMessage` 订阅消息索引。
+
+---
+
 ## v2.19.0
 
 发布日期：2026-12-12
