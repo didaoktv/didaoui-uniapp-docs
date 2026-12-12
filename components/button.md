@@ -94,6 +94,36 @@ success / warning / danger 用于状态匹配的动作；xs / sm / md / lg 对�
 </DemoBlock>
 :::
 
+### 小程序开放能力
+
+设置 `open-type` 后组件渲染原生 `<button>`，用于获取手机号 / 头像 / 客服 / 分享 / 隐私授权等小程序能力；H5 / App 端自动降级为普通按钮（对应事件不触发），无需改动代码。通过配套事件回传原生 `e.detail`。
+
+:::demo
+<DemoBlock>
+
+```vue
+<template>
+  <view style="display:flex;gap:12rpx;flex-wrap:wrap">
+    <dd-button type="primary" open-type="getPhoneNumber" @getphonenumber="onPhone">手机号一键登录</dd-button>
+    <dd-button type="secondary" open-type="chooseAvatar" @chooseavatar="onAvatar">选择头像</dd-button>
+    <dd-button type="success" open-type="share">分享给好友</dd-button>
+    <dd-button type="default" open-type="contact" session-from="ktv-order">联系客服</dd-button>
+  </view>
+</template>
+
+<script setup>
+function onPhone(e) {
+  console.log('手机号', e.detail)
+}
+function onAvatar(e) {
+  console.log('头像', e.detail)
+}
+</script>
+```
+
+</DemoBlock>
+:::
+
 ## API
 
 ### Props
@@ -108,12 +138,27 @@ success / warning / danger 用于状态匹配的动作；xs / sm / md / lg 对�
 | icon | 图标字符（文本字形） | `string` | `''` |
 | loading | 是否加载中（替换图标为旋转指示并阻止点击） | `boolean` | `false` |
 | disabled | 是否禁用 | `boolean` | `false` |
+| openType | 小程序开放能力值（`getPhoneNumber` / `chooseAvatar` / `getUserInfo` / `share` / `contact` / `openSetting` / `agreePrivacyAuthorization` 等）；设置后渲染原生 `<button>`，H5 / App 降级为普通按钮 | `string` | `''` |
+| lang | 语言，openType 相关场景（如 `getRealNameAuth`）使用 | `string` | `''` |
+| sessionFrom | 客服会话来源，`openType="contact"` 时生效 | `string` | `''` |
+| showMessageCard | 是否展示消息卡片，`openType="contact" / "share"` 时生效 | `boolean` | `false` |
+| sendMessageTitle | 分享 / 客服卡片标题 | `string` | `''` |
+| sendMessagePath | 分享 / 客服卡片路径 | `string` | `''` |
+| sendMessageImg | 分享 / 客服卡片图片 | `string` | `''` |
 
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
 |--------|------|----------|
 | click | 点击按钮时触发（disabled / loading 状态不触发） | `event: Event` |
+| getphonenumber | 获取手机号（`open-type="getPhoneNumber"`） | `e.detail` |
+| chooseavatar | 选择头像（`open-type="chooseAvatar"`） | `e.detail` |
+| getuserinfo | 获取用户信息（`open-type="getUserInfo"`） | `e.detail` |
+| contact | 客服会话（`open-type="contact"`） | `e.detail` |
+| share | 分享（`open-type="share"`） | `e.detail` |
+| opensetting | 打开设置（`open-type="openSetting"`） | `e.detail` |
+| agreeprivacyauthorization | 同意隐私授权（`open-type="agreePrivacyAuthorization"`） | `e.detail` |
+| error | 开放能力调用出错 | `e.detail` |
 
 ### Slots
 

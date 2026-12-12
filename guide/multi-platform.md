@@ -335,6 +335,33 @@ H5 端文本默认可选中复制，小程序端需配置 `user-select`：
 
 滚动列表统一使用 `<scroll-view>` 组件，避免直接依赖 CSS overflow。
 
+### 9. 开放能力（open-type）与订阅消息
+
+小程序的手机号、头像、客服、分享、隐私授权等能力需通过原生 `<button open-type>` 触发；订阅消息通过 `uni.requestSubscribeMessage` 获取用户授权。组件库对两者都做了跨端轻封装，非小程序端安全降级。
+
+**按钮开放能力**（`dd-button`）：设置 `open-type` 即渲染原生 `<button>`，H5 / App 自动降级为普通按钮。
+
+```vue
+<template>
+  <dd-button type="primary" open-type="getPhoneNumber" @getphonenumber="onPhone">手机号登录</dd-button>
+  <dd-button open-type="chooseAvatar" @chooseavatar="onAvatar">选择头像</dd-button>
+  <dd-button open-type="share">分享给好友</dd-button>
+</template>
+```
+
+支持的 `open-type`：`getPhoneNumber` / `chooseAvatar` / `getUserInfo` / `share` / `contact` / `openSetting` / `agreePrivacyAuthorization` 等；配套属性 `lang` / `session-from` / `show-message-card` / `send-message-*`；配套事件 `getphonenumber` / `chooseavatar` / `getuserinfo` / `contact` / `share` / `opensetting` / `agreeprivacyauthorization` / `error`（回传原生 `e.detail`）。
+
+**订阅消息**：`requestSubscribeMessage(tmplIds)` 轻封装 `uni.requestSubscribeMessage`，返回 `{ result, accepted }`；当全部模板均为 `accept` 时 `accepted` 为 `true`，非小程序端返回 `accepted: false` 兜底。
+
+```ts
+import { requestSubscribeMessage } from '@didaoktv/didaoui-uniapp'
+
+const { result, accepted } = await requestSubscribeMessage(['模板ID1', '模板ID2'])
+if (accepted) {
+  // 用户已授权，可引导后续动作
+}
+```
+
 ---
 
 ## 各端编译验证
