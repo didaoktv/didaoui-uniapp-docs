@@ -72,6 +72,8 @@ const active = ref('notice')
 |------|------|------|--------|
 | modelValue | 当前展开项的 name，手风琴模式为单值，多展开模式为数组 | `string \| number \| (string \| number)[]` | `[]` |
 | accordion | 是否手风琴模式（同一时间仅展开一项） | `boolean` | `false` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

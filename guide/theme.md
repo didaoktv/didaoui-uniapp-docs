@@ -74,9 +74,10 @@ $dd-space-4: 16px !default;
 $dd-space-5: 24px !default;
 $dd-space-6: 32px !default;
 
-/* 字体 */
+/* 字体（系统字体栈；如需品牌字体可前置自托管 woff2 覆盖） */
+$dd-font-body: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif !default;
 $dd-font-size-body: 14px !default;
-$dd-font-weight-body: 500 !default;
+$dd-font-weight-body: 400 !default; /* 字重仅 400 / 500 / 600 三档 */
 ```
 
 ---

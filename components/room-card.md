@@ -80,6 +80,8 @@ DdRoomCard 是 KTV 房态管理专用卡片，支持 grid（方形网格）与 l
 | capacity | 容纳人数 | `number \| string` | `''` |
 | time | 使用/预订时间（list 视图右侧） | `string` | `''` |
 | hoverable | 是否启用按压反馈 | `boolean` | `true` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

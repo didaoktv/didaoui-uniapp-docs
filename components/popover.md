@@ -80,6 +80,8 @@ function onSelect(value) { console.log(value) }
 | closeOnClickOverlay | 点击遮罩是否关闭 | `boolean` | `true` |
 | offset | 与触发元素的间距（rpx） | `number` | `16` |
 | zIndex | 层级（遮罩为 zIndex-1） | `number` | `2000` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

@@ -103,6 +103,8 @@ DdCell 是结构化的列表行，由左侧图标、中部标题 + 描述（labe
 | required | 是否必填（显示红色星号） | `boolean` | `false` |
 | center | 是否垂直居中 | `boolean` | `false` |
 | borderless | 是否去除底部分割线 | `boolean` | `false` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 
@@ -191,6 +193,8 @@ DdCellGroup 用于将多个 `dd-cell` 或 `dd-list-cell` 组织为带圆角的�
 |------|------|------|--------|
 | title | 分组标题 | `string` | `''` |
 | size | 标题尺寸档（只影响标题排版，不向子 cell 传递） | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Slots
 

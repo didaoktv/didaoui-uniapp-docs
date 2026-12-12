@@ -112,6 +112,8 @@ const show = ref(false)
 | cancelColor | 取消按钮文字色（default 主题） | `string` | `''` |
 | width | 卡片宽度（number 按 rpx 处理） | `string \| number` | `'640rpx'` |
 | closeOnClickOverlay | 点击遮罩是否关闭（触发 cancel） | `boolean` | `false` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

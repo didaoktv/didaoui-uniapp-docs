@@ -236,6 +236,6 @@ SCSS 变量覆盖**必须在 `@import` 之后**，且仅影响编译期。运行
 
 改用按需引入 + `unplugin-auto-import`，仅打包使用到的组件。
 
-### Q: H5 端字体未加载
+### Q: H5 端字体渲染不一致
 
-确认 `index.html` 或全局样式中已引入 Google Fonts（Playfair Display / Noto Sans SC / JetBrains Mono），见[排版文档](../design/typography.md)。
+组件库默认使用**系统字体栈**（iOS 走 PingFang SC、Android 走系统默认），无需引入 Google Fonts 或任何网络字体。各端出现细微观感差异属系统字体差异的正常现象；如需统一品牌观感，可自托管 woff2 覆盖 `$dd-font-body`。详见[排版文档](../design/typography.md)。

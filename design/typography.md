@@ -1,115 +1,135 @@
 # 排版
 
-帝到 KTV 的排版体系追求**厚重、果断、可读**。中文标题使用 Noto Sans SC 的 700-800 字重，呼应抖音商城式的厚重美学；拉丁装饰场景使用 Playfair Display 高对比衬线；技术标签与数值使用 JetBrains Mono 等宽。正文字重 500-700，比默认略重以适配暗色表面。
+帝到 KTV 的排版体系**厚重、果断、可读**，对齐抖音设计语言的字体规范：全部使用**系统字体栈**（跟随设备渲染，iOS 走 PingFang SC、Android 走系统默认），**不打包、不联网加载任何品牌字体**，因此首屏无字体请求、跨端一致、无 FOUT。
+
+字重只用 **400 / 500 / 600** 三档，去掉 700/800/900 的伪加粗糊字；字号全部为偶数；行高为**固定值**并统一对齐 4px 栅格，保证多行排版的节奏稳定。
 
 ::: tip 设计哲学
-标题承担品牌声量——越大的字号越重；正文保持中等字重，确保暗底长文可读。等宽字体仅用于需要列对齐的数值与技术标签。
+标题与正文同族（系统无衬线），层级靠**字号 + 字重**拉开，不靠字体族切换。金额、序号等需要列对齐的数字启用等宽数字（tabular-nums），滚动与刷新时不跳动。
+:::
+
+::: tip 单位换算
+组件库 SCSS token 以 `rpx` 定义（750 设计宽，**1px = 2rpx**）。本页为便于阅读按 `px` 展示设计值；代码中取 `rpx` 值（= px × 2）。
 :::
 
 ---
 
 ## 字体族
 
+四个字体 token 共用同一系统栈，等宽单独一支。**全部为系统字体，无需引入 Google Fonts 或任何 `@font-face`**。
+
 | Token | 字体栈 | 用途 |
 | --- | --- | --- |
-| `--font-display` | `'Playfair Display', serif` | 装饰场景：英雄数字、价格牌、大号标题 |
-| `--font-heading` | `'Noto Sans SC', sans-serif` | UI 标题：H1-H4 |
-| `--font-body` | `'Noto Sans SC', sans-serif` | 正文、Lead、Caption |
-| `--font-mono` | `'JetBrains Mono', monospace` | 等宽：数值、技术标签、代码 |
+| `--dd-font-display` | system-ui 无衬线（见下） | 装饰大号标题、英雄数字 |
+| `--dd-font-heading` | system-ui 无衬线（同 display） | UI 标题：H1-H4 |
+| `--dd-font-body` | system-ui 无衬线（同 display） | 正文、Lead、Caption、Overline |
+| `--dd-font-mono` | `ui-monospace, "SF Mono", Menlo, Consolas, monospace` | 等宽：数值、技术标签、代码 |
 
-字体通过 Google Fonts CDN 加载：
+`display` / `heading` / `body` 三者的完整栈：
 
-```css
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
+```
+-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif
 ```
 
-::: warning Playfair Display 限制
-Playfair Display 是拉丁衬线字体，**不含中文字形**。中文标题渲染时会回退到系统衬线字体。生产环境建议搭配思源宋体 / Noto Serif CJK 以获得一致的衬线观感。
-:::
+根节点（`theme.scss` 的 `:root` 与 `page`）已统一声明 `font-family: $dd-font-body`，组件继承即可，无需逐个设置。
 
 ---
 
 ## 字号阶梯
 
-9 级字号，从 Display 32px 到 Caption 12px：
+10 级字号，从 Display 32px 到 Overline 10px。均匀、偶数，避免奇数字号带来的半像素模糊。
 
-| Token | 字号 | 用途 |
-| --- | --- | --- |
-| `--font-size-display` | `32px` | 装饰大号标题、英雄数字 |
-| `--font-size-h1` | `24px` | 页面主标题 |
-| `--font-size-h2` | `20px` | 区块标题 |
-| `--font-size-h3` | `18px` | 卡片标题 |
-| `--font-size-h4` | `16px` | 小标题、Lead |
-| `--font-size-lead` | `16px` | 引导段落 |
-| `--font-size-body` | `14px` | **正文默认** |
-| `--font-size-mono` | `14px` | 等宽数值/代码 |
-| `--font-size-caption` | `12px` | 辅助说明、标签 |
+| Token | 字号 (px) | 代码值 (rpx) | 用途 |
+| --- | --- | --- | --- |
+| `--dd-font-size-display` | `32px` | `64rpx` | 装饰大号标题、英雄数字 |
+| `--dd-font-size-h1` | `24px` | `48rpx` | 页面主标题 |
+| `--dd-font-size-h2` | `20px` | `40rpx` | 区块标题 |
+| `--dd-font-size-h3` | `18px` | `36rpx` | 卡片标题 |
+| `--dd-font-size-h4` | `16px` | `32rpx` | 小标题 |
+| `--dd-font-size-lead` | `16px` | `32rpx` | 引导段落 |
+| `--dd-font-size-body` | `14px` | `28rpx` | **正文默认** |
+| `--dd-font-size-mono` | `14px` | `28rpx` | 等宽数值 / 代码 |
+| `--dd-font-size-caption` | `12px` | `24rpx` | 辅助说明、标签 |
+| `--dd-font-size-overline` | `10px` | `20rpx` | 眉标、全大写小标签 |
 
 ---
 
 ## 字重
 
-9 级字重，标题区段 700-900 厚重，正文 500 中等：
+仅 **400 / 500 / 600** 三档。标题统一 600，正文 400，引导段落与眉标 500。
 
 | Token | 字重 | 用途 |
 | --- | --- | --- |
-| `--font-weight-display` | `900` | Display 装饰 |
-| `--font-weight-h1` | `800` | H1 |
-| `--font-weight-h2` | `800` | H2 |
-| `--font-weight-h3` | `700` | H3 |
-| `--font-weight-h4` | `700` | H4 |
-| `--font-weight-body` | `500` | 正文 |
-| `--font-weight-lead` | `500` | 引导段落 |
-| `--font-weight-caption` | `500` | 辅助说明 |
-| `--font-weight-mono` | `600` | 等宽 |
+| `--dd-font-weight-display` | `600` | Display 装饰 |
+| `--dd-font-weight-h1` | `600` | H1 |
+| `--dd-font-weight-h2` | `600` | H2 |
+| `--dd-font-weight-h3` | `600` | H3 |
+| `--dd-font-weight-h4` | `600` | H4 |
+| `--dd-font-weight-body` | `400` | 正文 |
+| `--dd-font-weight-lead` | `500` | 引导段落 |
+| `--dd-font-weight-caption` | `400` | 辅助说明 |
+| `--dd-font-weight-overline` | `500` | 眉标 |
+| `--dd-font-weight-mono` | `600` | 等宽 |
 
 ---
 
 ## 行高
 
-9 级行高，随字号递减而递增（大字号紧凑，小字号宽松）：
+固定值（非倍率），全部为 **4px 栅格倍数**（即 8rpx 倍数），保证多行文本的垂直节奏稳定、不同字号块之间能对齐到统一基线网格。
 
-| Token | 行高 | 用途 |
-| --- | --- | --- |
-| `--line-height-display` | `1.1` | Display |
-| `--line-height-h1` | `1.15` | H1 |
-| `--line-height-h2` | `1.2` | H2 |
-| `--line-height-h3` | `1.3` | H3 |
-| `--line-height-h4` | `1.4` | H4 |
-| `--line-height-body` | `1.6` | 正文 |
-| `--line-height-lead` | `1.7` | 引导段落 |
-| `--line-height-caption` | `1.5` | 辅助说明 |
-| `--line-height-mono` | `1.6` | 等宽 |
+| Token | 行高 (px) | 代码值 (rpx) | 对应字号 |
+| --- | --- | --- | --- |
+| `--dd-line-height-display` | `44px` | `88rpx` | 32px |
+| `--dd-line-height-h1` | `32px` | `64rpx` | 24px |
+| `--dd-line-height-h2` | `28px` | `56rpx` | 20px |
+| `--dd-line-height-h3` | `24px` | `48rpx` | 18px |
+| `--dd-line-height-h4` | `24px` | `48rpx` | 16px |
+| `--dd-line-height-body` | `20px` | `40rpx` | 14px |
+| `--dd-line-height-lead` | `24px` | `48rpx` | 16px |
+| `--dd-line-height-caption` | `16px` | `32rpx` | 12px |
+| `--dd-line-height-overline` | `16px` | `32rpx` | 10px |
+| `--dd-line-height-mono` | `20px` | `40rpx` | 14px |
 
 ---
 
 ## 排版组合速查
 
-字号 / 字重 / 行高三者绑定，提供工具类直接套用：
+字号 / 字重 / 行高由 mixin `dd-text-style($tier, $family)` 一次绑定。SCSS 中推荐直接 `@include`，避免手写字号字重行高三者错配：
+
+```scss
+@include dd-text-style;               // 正文（body / 400 / 20px）
+@include dd-text-style(h3);           // 三级标题
+@include dd-text-style(display, display); // 装饰大标题，切 display 字体族
+@include dd-text-style(mono, mono);   // 等宽数字，切 mono 字体族
+```
+
+对应到文档站的工具类（按 px 设计值）：
 
 ```css
-.d-display { font-family: var(--font-display); font-size: 32px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
-.d-h1      { font-family: var(--font-heading); font-size: 24px; font-weight: 800; line-height: 1.15; }
-.d-h2      { font-family: var(--font-heading); font-size: 20px; font-weight: 800; line-height: 1.2; }
-.d-h3      { font-family: var(--font-heading); font-size: 18px; font-weight: 700; line-height: 1.3; }
-.d-h4      { font-family: var(--font-heading); font-size: 16px; font-weight: 700; line-height: 1.4; }
-.d-body    { font-family: var(--font-body);    font-size: 14px; font-weight: 500; line-height: 1.6; }
-.d-lead    { font-family: var(--font-body);    font-size: 16px; font-weight: 500; line-height: 1.7; }
-.d-caption { font-family: var(--font-body);    font-size: 12px; font-weight: 500; line-height: 1.5; }
-.d-mono    { font-family: var(--font-mono);    font-size: 14px; font-weight: 600; line-height: 1.6; }
+.d-display { font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 44px; }
+.d-h1      { font-family: var(--font-heading); font-size: 24px; font-weight: 600; line-height: 32px; }
+.d-h2      { font-family: var(--font-heading); font-size: 20px; font-weight: 600; line-height: 28px; }
+.d-h3      { font-family: var(--font-heading); font-size: 18px; font-weight: 600; line-height: 24px; }
+.d-h4      { font-family: var(--font-heading); font-size: 16px; font-weight: 600; line-height: 24px; }
+.d-body    { font-family: var(--font-body);    font-size: 14px; font-weight: 400; line-height: 20px; }
+.d-lead    { font-family: var(--font-body);    font-size: 16px; font-weight: 500; line-height: 24px; }
+.d-caption { font-family: var(--font-body);    font-size: 12px; font-weight: 400; line-height: 16px; }
+.d-overline{ font-family: var(--font-body);    font-size: 10px; font-weight: 500; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+.d-mono    { font-family: var(--font-mono);    font-size: 14px; font-weight: 600; line-height: 20px; }
 ```
 
 ### 组合示例
 
 <div class="typography-demo">
-  <p class="d-display">快乐驾到 32 / 900</p>
-  <p class="d-h1">歌曲排行 24 / 800</p>
-  <p class="d-h2">会员中心 20 / 800</p>
-  <p class="d-h3">我的订单 18 / 700</p>
-  <p class="d-h4">订房记录 16 / 700</p>
+  <p class="d-display">快乐驾到 32 / 600</p>
+  <p class="d-h1">歌曲排行 24 / 600</p>
+  <p class="d-h2">会员中心 20 / 600</p>
+  <p class="d-h3">我的订单 18 / 600</p>
+  <p class="d-h4">订房记录 16 / 600</p>
   <p class="d-lead">帝到 KTV 为您呈现皇室级欢唱体验。</p>
-  <p class="d-body">正文默认 14px / 500，行高 1.6，暗底长文可读。</p>
-  <p class="d-caption">辅助说明 12px / 500</p>
+  <p class="d-body">正文默认 14px / 400，行高 20px，暗底长文可读。</p>
+  <p class="d-caption">辅助说明 12px / 400</p>
+  <p class="d-overline">Now Playing</p>
   <p class="d-mono">¥128.00 · #A12</p>
 </div>
 
@@ -117,18 +137,39 @@ Playfair Display 是拉丁衬线字体，**不含中文字形**。中文标题�
 <template>
   <p class="d-display">快乐驾到</p>
   <p class="d-h1">歌曲排行</p>
-  <p class="d-body">正文默认 14px / 500。</p>
+  <p class="d-body">正文默认 14px / 400。</p>
   <p class="d-mono">¥128.00 · #A12</p>
 </template>
 ```
 
 ---
 
+## 金额与数字对齐
+
+金额、序号、时长等需要**竖向对齐**的数字，启用等宽数字，避免数值变化时宽度跳动。以下组件已内置 `font-variant-numeric: tabular-nums`：
+
+| 组件 | 场景 |
+| --- | --- |
+| `dd-price` | 商品价格 |
+| `dd-bill-detail` | 账单明细 / 合计 |
+| `dd-goods-card` | 商品卡价格 |
+| `dd-cart-bar` | 购物车底栏合计 |
+| `dd-order-list` | 订单金额 |
+
+自定义场景可直接 `@include dd-num-tabular;`，等价于：
+
+```css
+font-variant-numeric: tabular-nums;
+font-feature-settings: "tnum";
+```
+
+---
+
 ## 使用准则
 
-- **标题只用 Noto Sans SC**：UI 标题（H1-H4）一律 `--font-heading`，不混入 Playfair Display。
-- **Playfair Display 仅限装饰**：英雄数字、价格牌、品牌大字，且仅含拉丁字符时使用。
-- **正文 14px / 500 起步**：暗色表面正文不得低于 14px，字重不得低于 500。
-- **数值用 mono**：价格、房号、订单号、时间戳等需列对齐的数据使用 `--font-mono`。
-- **字距**：仅 Display 设置 `letter-spacing: -0.02em`，其余使用浏览器默认。
-- **不混用字重**：同一层级文本字重保持一致，避免在卡片内随意切 500/600/700。
+- **只用系统字体**：不引入 Google Fonts、`@font-face` 或品牌字体（Noto / Playfair / JetBrains 等一律不用），跨端跟随系统渲染。
+- **字重只用 400 / 500 / 600**：标题 600、正文 400、引导与眉标 500；不要再出现 700/800/900。
+- **字号用偶数档**：从 10px 到 32px 的 10 个档位里选，不自造奇数字号。
+- **行高用固定值**：一律走 token（对齐 4px 栅格），不写 `1.6` 之类无单位倍率。
+- **金额用等宽数字**：价格、房号、订单号、时间戳等列对齐数据启用 `tabular-nums`。
+- **优先用 mixin**：新增文本样式用 `@include dd-text-style(...)`，一处绑定字号/字重/行高，避免手写错配。

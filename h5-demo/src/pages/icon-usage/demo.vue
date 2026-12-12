@@ -53,7 +53,7 @@ const entries: Entry[] = [
   { name: 'arrow-up', group: '通用操作', comps: ['DdStatCard(trend=up)'] },
   { name: 'back-top', group: '通用操作', comps: ['DdBacktop'] },
   { name: 'cross', group: '通用操作', comps: ['DdModal', 'DdInput', 'DdPopup', 'DdField', 'DdSearchBar', 'DdUpload', 'DdTag'] },
-  { name: 'ellipsis', group: '通用操作', comps: ['DdCapsuleButton'] },
+  { name: 'ellipsis', group: '通用操作', comps: ['DdNavbarCapsule'] },
   { name: 'minus', group: '通用操作', comps: ['DdStepper'] },
   { name: 'plus', group: '通用操作', comps: ['DdUpload', 'DdStepper'] },
   // 状态反馈
@@ -65,7 +65,7 @@ const entries: Entry[] = [
   { name: 'warning', group: '状态反馈', comps: ['DdAlert(type=warning)', 'DdToast(type=warning)'] },
   // 服务功能 / 媒体
   { name: 'photo-fail', group: '媒体', comps: ['DdImage'] },
-  { name: 'search', group: '服务功能', comps: ['DdMiniProgramNavbar', 'DdSearchBar'] },
+  { name: 'search', group: '服务功能', comps: ['DdNavbar', 'DdSearchBar'] },
 ]
 
 const grouped = computed(() => {

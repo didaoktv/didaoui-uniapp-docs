@@ -4,7 +4,7 @@
 
 ## 介绍
 
-DdTopNavbar 是页面顶部导航栏，包含返回按钮、居中标题与右侧操作区。非透明态使用毛玻璃背景，返回按钮为金色 ‹ 字形并伴随发光。`fixed` 默认固定顶部并自动添加状态栏占位与同尺寸 placeholder 防止内容遮挡。`transparent` 用于沉浸式英雄页，`border` 控制底部分隔线。标题绝对居中并单行省略，右侧通过 slot 放置操作按钮。
+DdTopNavbar 是页面顶部导航栏，包含返回按钮、居中标题与右侧操作区。非透明态使用毛玻璃背景，返回按钮为金色返回图标并伴随发光。`fixed` 默认固定顶部并自动添加状态栏占位与同尺寸 placeholder 防止内容遮挡。`transparent` 用于沉浸式英雄页，`border` 控制底部分隔线。标题绝对居中并单行省略，右侧通过 slot 放置操作按钮。
 
 ## 代码演示
 
@@ -69,8 +69,10 @@ DdTopNavbar 是页面顶部导航栏，包含返回按钮、居中标题与右�
 | transparent | 是否透明背景（沉浸式） | `boolean` | `false` |
 | border | 是否显示底部分隔线（transparent 时无效） | `boolean` | `true` |
 | showBack | 是否显示返回按钮 | `boolean` | `true` |
-| backText | 返回按钮文字（位于 ‹ 之后） | `string` | `''` |
+| backText | 返回按钮文字（位于返回图标之后） | `string` | `''` |
 | placeholder | fixed 时是否渲染占位元素 | `boolean` | `true` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

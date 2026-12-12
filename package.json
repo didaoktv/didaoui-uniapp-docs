@@ -5,7 +5,7 @@
   "description": "DidaoUI-uniapp 组件库文档站 — VitePress + 手机预览",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n docs,h5 -c gold,blue \"vitepress dev --port 5273\" \"npm run dev:h5\"",
+    "dev": "concurrently -k -n docs,h5 -c gold,blue \"vitepress dev --port 5273\" \"npm run dev:h5\"",
     "dev:docs": "vitepress dev --port 5273",
     "dev:h5": "cd h5-demo && npm run dev:h5",
     "build": "node scripts/build-docs.mjs",

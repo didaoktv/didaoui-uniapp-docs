@@ -96,6 +96,8 @@ const active = ref('song')
 | safeAreaInsetBottom | 是否适配底部安全区 | `boolean` | `true` |
 | activeColor | 激活态颜色 | `string` | `'#F5A623'` |
 | inactiveColor | 未激活态颜色 | `string` | `'#9E9E9E'` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

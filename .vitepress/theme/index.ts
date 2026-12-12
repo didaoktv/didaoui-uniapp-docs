@@ -6,6 +6,7 @@ import DocPhoneSimulator from './components/DocPhoneSimulator.vue'
 import DemoBlock from './components/DemoBlock.vue'
 import PhoneFrame from './components/PhoneFrame.vue'
 import ColorCard from './components/ColorCard.vue'
+import HomeLanding from './components/HomeLanding.vue'
 
 import './custom.css'
 
@@ -21,5 +22,6 @@ export default {
     app.component('PhoneFrame', PhoneFrame)
     app.component('ColorCard', ColorCard)
     app.component('DocPhoneSimulator', DocPhoneSimulator)
+    app.component('HomeLanding', HomeLanding)
   },
 } satisfies Theme

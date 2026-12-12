@@ -73,6 +73,8 @@ const active = ref(0)
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | modelValue | 当前选中项的索引（支持 `v-model`） | `number` | `0` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

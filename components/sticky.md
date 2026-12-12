@@ -68,6 +68,8 @@ function onSticky({ isFixed }) {
 | offsetTop | 距顶部偏移（rpx） | `number` | `0` |
 | zIndex | 层级 | `number` | `99` |
 | disabled | 是否禁用吸顶（变为 static） | `boolean` | `false` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

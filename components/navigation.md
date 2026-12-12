@@ -72,6 +72,8 @@ const items = [
 | items | 导航项数组 | `NavItem[]` | `[]` |
 | fixed | 是否固定底部 | `boolean` | `true` |
 | border | 是否显示顶部细线 | `boolean` | `true` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 > `NavItem = { icon: string; label: string; [key: string]: any }`
 

@@ -78,6 +78,8 @@ const show = ref(false)
 | width | dialog 宽度（number 按 rpx 处理） | `string \| number` | `'600rpx'` |
 | showClose | 是否显示关闭按钮（仅 dialog 类型） | `boolean` | `true` |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

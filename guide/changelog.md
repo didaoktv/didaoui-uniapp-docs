@@ -4,6 +4,40 @@
 
 ---
 
+## v2.21.0
+
+发布日期：2026-12-13
+
+### ✨ 新增组件
+
+- `dd-page` 页面骨架：统一页面容器，减少各页重复搭建顶部导航与内容结构。
+- `dd-scroll-view` 滚动容器：封装滚动区域，支持横向/纵向滚动与触底事件。
+- `dd-keyboard-avoid` 键盘避让：输入聚焦时自动上抬内容，规避软键盘遮挡。
+- `dd-navbar` 导航栏：支持 `large-title`（大标题滚动联动收缩）与 `frosted`（磨砂压缩）两种模式。
+- `dd-navbar-capsule` 导航胶囊：对齐小程序右上角胶囊尺寸与位置的占位/操作区。
+- `dd-status-bar` 状态栏占位：按系统状态栏高度自适应占位，兼容各端。
+- `dd-placeholder` 占位块：通用占位骨架，支持自定义尺寸与内容。
+- `dd-watermark` 水印：在页面/容器上叠加平铺水印，支持自定义内容与层级。
+
+### 💄 视觉调整
+
+- `dd-navbar` 新增大标题模式（`mode="large-title"`，滚动联动收缩）与磨砂压缩模式（`mode="frosted"`）。
+
+### 🎨 样式
+
+- 全组件图标统一走 `dd-icon`，禁用字符图标与 CSS 绘制图标；`dd-navbar` / `dd-navbar-capsule` / `dd-calendar` / `dd-workorder-card` / `dd-champion-card` 等完成替换（如冠军卡片皇冠改用 `medal` 图标）。
+
+### 💥 移除组件
+
+- 移除 `dd-capsule-button`（由 `dd-navbar-capsule` 取代）。
+- 移除 `dd-mini-program-navbar`（由 `dd-navbar` 取代）。
+
+### 📝 文档
+
+- 组件总数 110 → 116（新增 8、移除 2）；同步 `index.ts` / `llms.txt` / `README` 及文档站各计数。
+
+---
+
 ## v2.20.0
 
 发布日期：2026-12-12
@@ -23,6 +57,22 @@
 ### 📝 文档
 
 - 组件总数 106 → 110；同步 `index.ts` / `llms.txt` / `README` 及文档站各计数。
+
+### 🎨 样式
+
+- **排版规范对齐抖音设计语言**：字体族全面改为系统字体栈（`-apple-system, "PingFang SC", ... sans-serif`；等宽为 `ui-monospace, "SF Mono", Menlo, Consolas, monospace`），不再打包/联网加载 Noto / Playfair / JetBrains 等品牌字体。
+- 字重收敛为 400 / 500 / 600 三档，去掉 700/800/900 伪加粗；字重档位补齐 `overline`，`body` 改为 400、`lead` 500。
+- 行高改为固定值并统一对齐 4px 栅格（`88/64/56/48/48/40/48/32/32/40rpx`）；`dd-text` 默认字号 15 → 14。
+- 金额/序号组件（`dd-price`、`dd-bill-detail`、`dd-goods-card`、`dd-cart-bar`、`dd-order-list`）启用 `tabular-nums` 等宽数字，数值变化不跳动。
+- 新增排版 mixin `dd-text-style($tier, $family)` 与 `dd-num-tabular`；根节点 `:root` / `page` 统一声明 `font-family: $dd-font-body`。
+
+### 🧹 规范符合性整改（组件级）
+
+- 容器组件统一补齐 `customClass` / `customStyle` 并绑定根节点（`dd-cell`、`dd-cell-group`、`dd-list-cell`、`dd-feature-grid`、`dd-sticky`、`dd-form`、`dd-collapse`、`dd-sidebar`、`dd-popup`、`dd-drawer`、`dd-dialog`、`dd-modal`、`dd-action-sheet`、`dd-popover`、`dd-overlay`、`dd-submit-bar`、`dd-tabbar`、`dd-top-navbar`、`dd-navigation`、`dd-search-bar`、`dd-room-card`、`dd-goods-card`）。
+- 组件内硬编码色值（hex / 裸 `rgba()` / `hsl()`）改为主题 token（`var(--dd-*, #{$dd-*})` 或 `rgba($dd-*)`），覆盖 20 余个组件；条形码 / 二维码等画布相关配色按可扫描性白名单保留。
+- 行高去除无单位倍率改固定 rpx、字重收敛为 400/500/600、清理冗余 `font-family`，逐组件对齐规范（详见上「🎨 样式」）。
+- 几何尺寸 px→rpx：`dd-card` / `dd-drawer` / `dd-signature` 描边 `2px→4rpx`、`dd-markdown` 引用左边框 `4px→8rpx`；`dd-code-input` 层级改取 `libs/config/zIndex.js`，去除魔法值。
+- 文档站各组件 Props 表同步补齐 `customClass` / `customStyle`。
 
 ---
 

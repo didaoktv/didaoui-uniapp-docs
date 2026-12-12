@@ -67,7 +67,7 @@ defineProps<{
 }
 
 .phone-frame__time {
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
 .phone-frame__icons {

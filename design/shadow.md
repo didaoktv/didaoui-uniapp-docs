@@ -20,6 +20,18 @@
 | `--shadow-4` | `0 24px 64px rgba(0,0,0,0.6)` | Modal | 模态框深度 |
 | `--shadow-5` | `0 40px 80px rgba(0,0,0,0.7)` | Overlay | 最大纵深 |
 
+五级阴影实拍（浅底上逐级加深，卡片距底越远投影越重）：
+
+<div class="dd-shadow-demo">
+  <div class="dd-shadow-demo__item" style="box-shadow:0 2px 8px rgba(0,0,0,0.3)"><b>shadow-1</b><span>Card</span></div>
+  <div class="dd-shadow-demo__item" style="box-shadow:0 8px 24px rgba(0,0,0,0.4)"><b>shadow-2</b><span>Hover</span></div>
+  <div class="dd-shadow-demo__item" style="box-shadow:0 12px 32px rgba(0,0,0,0.5)"><b>shadow-3</b><span>Float</span></div>
+  <div class="dd-shadow-demo__item" style="box-shadow:0 24px 64px rgba(0,0,0,0.6)"><b>shadow-4</b><span>Modal</span></div>
+  <div class="dd-shadow-demo__item" style="box-shadow:0 40px 80px rgba(0,0,0,0.7)"><b>shadow-5</b><span>Overlay</span></div>
+</div>
+
+> 阴影需浅色底才能看清；暗色界面中阴影几乎不可见，此时用发光表达层级（见下）。
+
 ```css
 :root {
   --shadow-1: 0 2px 8px rgba(0,0,0,0.3);   /* Card */
@@ -83,6 +95,19 @@
 | **error** | `0 0 8px rgba(229,57,53,0.4)` | 主光+暗影：`16px + 4px↓` | 强光+暗影：`24px + 8px↓` |
 | **info** | `0 0 8px rgba(0,188,212,0.4)` | 主光+暗影：`16px + 4px↓` | 强光+暗影：`24px + 8px↓` |
 | **vip** | `0 0 8px rgba(156,39,176,0.4)` | 主光+暗影：`16px + 4px↓` | 强光+暗影：`24px + 8px↓` |
+
+八色 × 三档发光实拍（纯黑底上，光晕随档位增强）：
+
+<div class="dd-glow-demo">
+  <div class="dd-glow-row"><span class="dd-glow-label">gold</span><span class="dd-glow-chip" style="box-shadow:0 0 8px rgba(245,166,35,0.4)">sm</span><span class="dd-glow-chip" style="box-shadow:0 0 20px rgba(245,166,35,0.4)">md</span><span class="dd-glow-chip" style="box-shadow:0 0 24px rgba(245,166,35,0.4),0 0 48px rgba(245,166,35,0.2)">lg</span></div>
+  <div class="dd-glow-row"><span class="dd-glow-label">blue</span><span class="dd-glow-chip" style="box-shadow:0 0 8px rgba(45,75,160,0.4)">sm</span><span class="dd-glow-chip" style="box-shadow:0 0 20px rgba(45,75,160,0.5)">md</span><span class="dd-glow-chip" style="box-shadow:0 0 24px rgba(45,75,160,0.5),0 0 48px rgba(45,75,160,0.25)">lg</span></div>
+  <div class="dd-glow-row"><span class="dd-glow-label">success</span><span class="dd-glow-chip" style="box-shadow:0 0 8px rgba(76,175,80,0.4)">sm</span><span class="dd-glow-chip" style="box-shadow:0 0 16px rgba(76,175,80,0.4),0 4px 12px rgba(0,0,0,0.3)">md</span><span class="dd-glow-chip" style="box-shadow:0 0 24px rgba(76,175,80,0.5),0 8px 24px rgba(0,0,0,0.4)">lg</span></div>
+  <div class="dd-glow-row"><span class="dd-glow-label">mint</span><span class="dd-glow-chip" style="box-shadow:0 0 8px rgba(50,240,140,0.45)">sm</span><span class="dd-glow-chip" style="box-shadow:0 0 16px rgba(50,240,140,0.45),0 4px 12px rgba(0,0,0,0.3)">md</span><span class="dd-glow-chip" style="box-shadow:0 0 24px rgba(50,240,140,0.55),0 8px 24px rgba(0,0,0,0.4)">lg</span></div>
+  <div class="dd-glow-row"><span class="dd-glow-label">warning</span><span class="dd-glow-chip" style="box-shadow:0 0 8px rgba(249,168,37,0.4)">sm</span><span class="dd-glow-chip" style="box-shadow:0 0 16px rgba(249,168,37,0.4),0 4px 12px rgba(0,0,0,0.3)">md</span><span class="dd-glow-chip" style="box-shadow:0 0 24px rgba(249,168,37,0.5),0 8px 24px rgba(0,0,0,0.4)">lg</span></div>
+  <div class="dd-glow-row"><span class="dd-glow-label">error</span><span class="dd-glow-chip" style="box-shadow:0 0 8px rgba(229,57,53,0.4)">sm</span><span class="dd-glow-chip" style="box-shadow:0 0 16px rgba(229,57,53,0.4),0 4px 12px rgba(0,0,0,0.3)">md</span><span class="dd-glow-chip" style="box-shadow:0 0 24px rgba(229,57,53,0.5),0 8px 24px rgba(0,0,0,0.4)">lg</span></div>
+  <div class="dd-glow-row"><span class="dd-glow-label">info</span><span class="dd-glow-chip" style="box-shadow:0 0 8px rgba(0,188,212,0.4)">sm</span><span class="dd-glow-chip" style="box-shadow:0 0 16px rgba(0,188,212,0.4),0 4px 12px rgba(0,0,0,0.3)">md</span><span class="dd-glow-chip" style="box-shadow:0 0 24px rgba(0,188,212,0.5),0 8px 24px rgba(0,0,0,0.4)">lg</span></div>
+  <div class="dd-glow-row"><span class="dd-glow-label">vip</span><span class="dd-glow-chip" style="box-shadow:0 0 8px rgba(156,39,176,0.4)">sm</span><span class="dd-glow-chip" style="box-shadow:0 0 16px rgba(156,39,176,0.4),0 4px 12px rgba(0,0,0,0.3)">md</span><span class="dd-glow-chip" style="box-shadow:0 0 24px rgba(156,39,176,0.5),0 8px 24px rgba(0,0,0,0.4)">lg</span></div>
+</div>
 
 ### Token 完整列表
 

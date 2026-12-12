@@ -109,6 +109,8 @@ DdListCell 是个人中心、设置页、订单列表等场景的通用列表行
 | arrow | 是否显示右侧箭头 | `boolean` | `false` |
 | isLink | 是否为导航行（显示箭头 + 按压态） | `boolean` | `false` |
 | borderless | 是否去除底部分割线 | `boolean` | `false` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

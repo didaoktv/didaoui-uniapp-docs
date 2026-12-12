@@ -10,15 +10,15 @@
 
 | 组名 | 语义 | 主色 (500) | 用途 |
 | --- | --- | --- | --- |
-| `primary` | 帝王金 | `#F5A623` | 主操作、激活态、焦点环、金色霓虹 |
-| `accent` | 皇家蓝 | `#2D4BA0` | 次级强调、卡片媒体渐变、蓝色霓虹 |
-| `success` | 成功 | `#4CAF50` | 完成、在线、正向反馈 |
-| `mint` | 薄荷绿 | `#32F08C` | 高亮标记、状态点、徽标、图标底（无文字场合） |
-| `warning` | 警示 | `#F9A825` | 提醒、待处理、限时 |
-| `error` | 错误 | `#E53935` | 失败、危险、删除 |
-| `info` | 信息 | `#00BCD4` | 中性提示、辅助说明 |
-| `neutral` | 纯黑系 | `#424242` (600) | 背景、表面、边框、文本层级 |
-| `vip` | 紫色 | `#9C27B0` | 勋章、VIP 卡、特权标识 |
+| `primary` | 帝王金 | <span class="dd-color-dot" style="background:#F5A623"></span>`#F5A623` | 主操作、激活态、焦点环、金色霓虹 |
+| `accent` | 皇家蓝 | <span class="dd-color-dot" style="background:#2D4BA0"></span>`#2D4BA0` | 次级强调、卡片媒体渐变、蓝色霓虹 |
+| `success` | 成功 | <span class="dd-color-dot" style="background:#4CAF50"></span>`#4CAF50` | 完成、在线、正向反馈 |
+| `mint` | 薄荷绿 | <span class="dd-color-dot" style="background:#32F08C"></span>`#32F08C` | 高亮标记、状态点、徽标、图标底（无文字场合） |
+| `warning` | 警示 | <span class="dd-color-dot" style="background:#F9A825"></span>`#F9A825` | 提醒、待处理、限时 |
+| `error` | 错误 | <span class="dd-color-dot" style="background:#E53935"></span>`#E53935` | 失败、危险、删除 |
+| `info` | 信息 | <span class="dd-color-dot" style="background:#00BCD4"></span>`#00BCD4` | 中性提示、辅助说明 |
+| `neutral` | 纯黑系 | <span class="dd-color-dot" style="background:#424242"></span>`#424242` (600) | 背景、表面、边框、文本层级 |
+| `vip` | 紫色 | <span class="dd-color-dot" style="background:#9C27B0"></span>`#9C27B0` | 勋章、VIP 卡、特权标识 |
 
 > 中性色 `neutral` 在系统中以 600 为基准色（`isPrimary` 标记），实际页面背景使用更深的 800/900。
 

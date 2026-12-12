@@ -23,6 +23,15 @@
     </view>
 
     <view class="demo-section">
+      <text class="demo-title">上下安全区</text>
+      <text class="demo-note">position=both 一次占住顶部状态栏与底部 Home 条</text>
+      <view class="stage">
+        <dd-safe-area position="both" background="#243b30" />
+        <text class="stage__label">全屏内容区</text>
+      </view>
+    </view>
+
+    <view class="demo-section">
       <text class="demo-title">带背景色</text>
       <text class="demo-note">background 与容器同色，用于底部固定播放条之上</text>
       <view class="stage stage--dark">

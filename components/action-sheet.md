@@ -118,6 +118,8 @@ const items = [
 | showCancel | 是否显示取消按钮 | `boolean` | `true` |
 | cancelText | 取消按钮文案 | `string` | `'取消'` |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ActionItem 结构：
 

@@ -36,6 +36,25 @@
 | 强 (strong) | 85% | 中透出 | 底部弹层、操作面板 |
 | 近实色 (solid) | 95% | 弱透出 | 关键模态、需保证文字可读 |
 
+玻璃三档的实际观感（背景透出程度随透明度递减）：
+
+<div class="dd-glass-demo">
+  <div class="dd-glass-demo__bg"></div>
+  <div class="dd-glass-demo__panels">
+    <div class="dd-glass-panel" style="background:rgba(23,23,23,0.72)">
+      <b>标准 bg</b><span>72% · 强透出</span>
+    </div>
+    <div class="dd-glass-panel" style="background:rgba(23,23,23,0.85)">
+      <b>强 strong</b><span>85% · 中透出</span>
+    </div>
+    <div class="dd-glass-panel" style="background:rgba(23,23,23,0.95)">
+      <b>近实色 solid</b><span>95% · 弱透出</span>
+    </div>
+  </div>
+</div>
+
+> 预览按桌面浏览器 `backdrop-filter`（20px 模糊）渲染；小程序端不支持模糊，实际会降级为对应透明度的实色底。
+
 ---
 
 ## 玻璃质感配方
@@ -123,6 +142,23 @@
 ---
 
 ## 应用场景
+
+### 综合示例（磨砂玻璃面板）
+
+半透明深底 + 24px 模糊 + 细描边，叠在彩色背景上的真实观感：
+
+<div class="dd-glass-demo">
+  <div class="dd-glass-demo__bg"></div>
+  <div class="dd-glass-demo__panels">
+    <div class="dd-glass-card">
+      <div class="dd-glass-card__title">帝到 KTV</div>
+      <div class="dd-glass-card__desc">毛玻璃悬浮面板 · backdrop-filter 模糊 + 半透明底 + 白描边</div>
+      <span class="dd-glass-btn">立即预订</span>
+    </div>
+  </div>
+</div>
+
+> 预览为桌面浏览器渲染；小程序端会降级为 85% 近实色底（无模糊）。
 
 ### 1. 顶部导航栏 (NavBar)
 

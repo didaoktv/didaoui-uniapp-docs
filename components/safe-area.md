@@ -8,6 +8,7 @@ DdSafeArea 只负责「占位」，不绘制任何可见 UI（背景可覆盖）
 
 - `bottom`：吃 `env(safe-area-inset-bottom)`，适配全面屏 Home 指示条。
 - `top`：小程序 `env(safe-area-inset-top)` 常为 0，故用 `getWindowInfo()` 的 `safeAreaInsets.top`（回退 `statusBarHeight`）注入精确 `height`。
+- `both`：一次给上下（顶部同上、底部吃 env），用于全屏自绘页面骨架。
 
 ## 代码演示
 
@@ -62,13 +63,37 @@ DdSafeArea 只负责「占位」，不绘制任何可见 UI（背景可覆盖）
 </DemoBlock>
 :::
 
+### 上下安全区
+
+全屏自绘页面骨架，一次占住顶部与底部。
+
+:::demo
+<DemoBlock>
+
+```vue
+<template>
+  <view class="full">
+    <dd-safe-area position="both" background="#171717" />
+    <view class="full__body">全屏内容区</view>
+  </view>
+</template>
+
+<style scoped>
+.full { background: #0A0A0A; }
+.full__body { padding: 32rpx; color: #F5F5F5; }
+</style>
+```
+
+</DemoBlock>
+:::
+
 ## API
 
 ### Props
 
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
-| position | 占位方向：`top` 顶部（状态栏/刘海）/ `bottom` 底部（Home 条） | `'top' \| 'bottom'` | `'bottom'` |
+| position | 占位方向：`top` 顶部（状态栏/刘海）/ `bottom` 底部（Home 条）/ `both` 上下一次给 | `'top' \| 'bottom' \| 'both'` | `'bottom'` |
 | background | 可选背景色（如与自定义导航栏同色） | `string` | `''` |
 
 ### Events

@@ -109,6 +109,8 @@ const open = ref(false)
 | avatar | 头像图片地址（默认 VIP 头部） | `string` | `''` |
 | username | 用户名（默认 VIP 头部） | `string` | `''` |
 | vipLevel | 会员等级文字（默认 VIP 头部） | `string` | `''` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

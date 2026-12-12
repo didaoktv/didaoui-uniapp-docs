@@ -68,7 +68,7 @@ onShow(() => {
 page {
   background: var(--dd-bg, #0a0a0a);
   color: var(--dd-fg, #f5f5f5);
-  font-family: 'Noto Sans SC', -apple-system, sans-serif;
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   font-size: 28rpx;
   min-height: 100vh;
 }

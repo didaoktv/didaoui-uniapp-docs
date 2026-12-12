@@ -121,6 +121,8 @@ function onSubmit() {
 | disabled | 按钮禁用态 | `boolean` | `false` |
 | placeholder | 固定在底部时是否生成占位视图 | `boolean` | `false` |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

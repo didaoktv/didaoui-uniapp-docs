@@ -38,12 +38,15 @@
   --glass-border: rgba(0, 0, 0, 0.06);
   --glass-blur: 20px;
 
-  /* === 字体 === */
-  --font-display: 'Playfair Display', serif;
-  --font-sans: 'Noto Sans SC', system-ui, sans-serif;
+  /* === 字体（系统字体栈，与组件库 token 对齐；不加载品牌字体） === */
+  --font-display: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* === VitePress 浅色调色板（对齐 guide/theme.md 浅色映射） === */
-  --vp-c-brand-1: var(--didao-primary-600);
+  /* 浅色下 --vp-c-brand-1 是链接/激活项的文字色，亮金 #d4891a 在浅底仅 2.7:1，
+     换成更深的琥珀金保证小字号达到 AA（≥4.5:1），仍保持帝王金色相 */
+  --vp-c-brand-1: #8f5a00;
   --vp-c-brand-2: var(--didao-primary-500);
   --vp-c-brand-3: var(--didao-primary-600);
   --vp-c-brand-light: var(--didao-primary-500);
@@ -61,15 +64,30 @@
   --vp-c-text-2: #424242;
   --vp-c-text-3: #757575;
   --vp-c-sponsor: var(--didao-primary-500);
+  /* 导航栏半透明底：让 scroll 后仍能透出下方内容光晕（配合 .VPNavBar 的 backdrop-filter） */
+  --vp-nav-bg-color: color-mix(in srgb, #fafafa 82%, transparent);
 
   --vp-font-family-base: var(--font-sans);
-  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --vp-font-family-mono: var(--font-mono);
 
   /* hero 渐变 */
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, var(--didao-primary-400) 0%, var(--didao-primary-600) 50%, var(--didao-accent-500) 100%);
-  --vp-home-hero-image-background-image: radial-gradient(circle at 50% 50%, rgba(245, 166, 35, 0.18), transparent 60%);
+  /* 浅色下用深金→皇家蓝，避免亮金在浅底上对比不足 */
+  --vp-home-hero-name-background: linear-gradient(120deg, #b8781f 0%, var(--didao-primary-900) 52%, var(--didao-accent-500) 100%);
+  --vp-home-hero-image-background-image: radial-gradient(circle at 50% 50%, rgba(245, 166, 35, 0.12), transparent 62%);
   --vp-home-hero-image-filter: blur(40px);
+
+  /* === 统一高程 / 卡片表面 token（浅色默认，暗色在 .dark 覆盖） === */
+  --dd-surface: #ffffff; /* 卡片表面 */
+  --dd-surface-2: #eef0f3; /* 凹陷表面：代码块、chip */
+  --dd-border: rgba(17, 20, 28, 0.14);
+  --dd-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 30px -18px rgba(16, 24, 40, 0.16);
+  --dd-shadow-hover: 0 2px 6px rgba(16, 24, 40, 0.06), 0 22px 48px -20px rgba(16, 24, 40, 0.22);
+  --dd-radius: 16px;
+
+  /* 首页编辑风装饰色：细线、眉标、序号。浅色用深琥珀金保证小字对比度 */
+  --dd-accent: #8f5a00;
+  --dd-hair: rgba(17, 20, 28, 0.12);
 }
 
 /* === 暗色调色板（html.dark 时生效，保持原暗色视觉不变） === */
@@ -91,6 +109,21 @@
   --vp-c-text-2: #b0b0b0;
   --vp-c-text-3: #757575;
   --vp-c-gutter: var(--didao-neutral-700);
+  --vp-nav-bg-color: color-mix(in srgb, var(--didao-neutral-900) 82%, transparent);
+
+  /* 暗色高程：用更亮的表面表达层级，阴影退居其次 */
+  --dd-surface: #151515;
+  --dd-surface-2: #0c0c0c; /* 比页面更深，让代码块/ chip 形成凹陷 */
+  --dd-border: rgba(255, 255, 255, 0.10);
+  --dd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+  --dd-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 56px -24px rgba(0, 0, 0, 1);
+
+  /* 暗色下眉标/序号回到亮金；细线用低透明白 */
+  --dd-accent: var(--didao-primary-400);
+  --dd-hair: rgba(255, 255, 255, 0.12);
+
+  /* 暗色词标可回到亮金渐变 */
+  --vp-home-hero-name-background: linear-gradient(120deg, var(--didao-primary-400) 0%, var(--didao-primary-500) 52%, var(--didao-accent-400) 100%);
 }
 
 html {
@@ -128,12 +161,71 @@ body {
   font-family: var(--font-sans);
 }
 
-/* 装饰标题用 Playfair Display */
+/* 标题统一走系统字体栈（display 与 body 同族，层级靠字号/字重拉开） */
 .vp-doc h1,
 .VPHero .name,
 .home-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* hero 标题折行更均衡，避免末字（如「库」）单独成行 */
+.VPHero .name,
+.VPHero .text {
+  text-wrap: balance;
+}
+
+/* === 顶部导航：玻璃拟态（背景走 --vp-nav-bg-color 半透明变量，两套主题各自配置） ===
+   VitePress 用一个 0,5,0 权重的 scoped 规则写导航底色，直接覆盖 .VPNavBar 背景无效，
+   所以改为覆盖它引用的 --vp-nav-bg-color；模糊与分隔线另行附加。 */
+.VPNavBar {
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+}
+.VPNavBar:not(.home.top) {
+  border-bottom: 1px solid var(--dd-border);
+}
+
+/* === 首页特性卡：与 dd-home 卡片统一「表面 + 描边 + 阴影」高程语法 ===
+   默认主题卡片底色=页面软色、描边=自身底色，暗色下边线完全看不见。 */
+.VPFeatures .VPFeature {
+  background: var(--dd-surface);
+  border: 1px solid var(--dd-border);
+  border-radius: var(--dd-radius);
+  box-shadow: var(--dd-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.VPFeatures .VPFeature:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--dd-shadow-hover);
+  border-color: color-mix(in srgb, var(--didao-primary-500) 45%, var(--dd-border));
+}
+
+/* emoji 图标收进帝王金小色块，避免平台彩色 emoji 与品牌色打架 */
+.VPFeature .icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  font-size: 22px;
+  line-height: 1;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.16), rgba(245, 166, 35, 0.04));
+  border: 1px solid rgba(245, 166, 35, 0.28);
+}
+.VPFeature .details {
+  color: var(--vp-c-text-2);
+  line-height: 1.65;
+}
+
+/* 尊重减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .VPFeature,
+  .dd-home * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 /* === 玻璃拟态卡片基类 === */
@@ -146,11 +238,30 @@ body {
   box-shadow: var(--shadow-glow-gold);
 }
 
-/* === 主题色按钮微调 === */
-.VPButton.brand {
-  border-color: var(--didao-primary-500);
-  color: #0a0a0a;
+/* === 主题色按钮：帝王金底 + 近黑文字（两套主题统一，保证 AA 对比） ===
+   之前只靠 .VPButton.brand 覆盖，被默认主题规则盖住，导致白字压在亮金上 2.84:1 失败。
+   改用 VitePress 官方变量 + 提高选择器权重，统一为「金底墨字」。 */
+:root,
+.dark {
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #0a0a0a;
+  --vp-button-brand-bg: var(--didao-primary-500);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #0a0a0a;
+  --vp-button-brand-hover-bg: var(--didao-primary-400);
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #0a0a0a;
+  --vp-button-brand-active-bg: var(--didao-primary-600);
+}
+
+.VPHero .VPButton.brand {
+  border: none;
   background-image: linear-gradient(135deg, var(--didao-primary-400), var(--didao-primary-600));
+  box-shadow: 0 6px 20px -8px rgba(245, 166, 35, 0.6);
+}
+
+.VPHero .VPButton.brand:hover {
+  background-image: linear-gradient(135deg, var(--didao-primary-400), var(--didao-primary-500));
 }
 
 /* === 全局手机模拟器 (DocPhoneSimulator) === */
@@ -259,6 +370,152 @@ body {
   font-size: 12px;
   color: var(--vp-c-text-3);
   text-transform: uppercase;
+}
+
+/* 表格内联色块（色彩组总览用） */
+.dd-color-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  margin-right: 8px;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+/* 渐变预览条（渐变文档用） */
+.dd-gradient-bar {
+  display: block;
+  width: 100%;
+  min-width: 120px;
+  height: 32px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+/* 文字渐变示例 */
+.dd-gradient-sample {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* 玻璃透明度档位演示 */
+.dd-glass-demo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 16px 0;
+  isolation: isolate;
+}
+.dd-glass-demo__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0 10px, rgba(255, 255, 255, 0) 10px 20px),
+    linear-gradient(120deg, #ff6a00, #ee0979 32%, #7b2ff7 66%, #00c6ff);
+}
+.dd-glass-demo__panels {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 16px;
+}
+.dd-glass-panel {
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.dd-glass-panel b { font-size: 15px; }
+.dd-glass-panel span { font-size: 12px; opacity: 0.8; }
+
+/* 阴影层级演示（浅底展示黑色投影） */
+.dd-shadow-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 22px;
+  padding: 44px 28px;
+  background: #eef1f5;
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.dd-shadow-demo__item {
+  height: 84px;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #555;
+  font-size: 12px;
+}
+.dd-shadow-demo__item b { font-size: 14px; color: #222; }
+
+/* 发光矩阵演示（深底展示彩色光晕） */
+.dd-glow-demo {
+  background: #1b1b22;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 30px 26px;
+  margin: 16px 0;
+  display: grid;
+  gap: 22px;
+}
+.dd-glow-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.dd-glow-label { color: #cfcfcf; font-size: 12px; text-align: right; }
+.dd-glow-chip {
+  height: 44px;
+  border-radius: 10px;
+  background: #303038;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f0f0f0;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 玻璃拟态综合示例卡片 */
+.dd-glass-card {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  background: rgba(23, 23, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 22px 24px;
+  color: #fff;
+  max-width: 380px;
+}
+.dd-glass-card__title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.dd-glass-card__desc { font-size: 13px; line-height: 1.5; opacity: 0.85; margin-bottom: 16px; }
+.dd-glass-btn {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffc107, #d4891a);
+  color: #1a1a1a;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 /* === 自定义滚动条 (帝王金，两套主题通用) === */

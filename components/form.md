@@ -257,6 +257,8 @@ async function onValidate() {
 | labelWidth | 下发子 field 的标签宽度（如 `'160rpx'`，空 = 子自身默认） | `string` | `''` |
 | disabled | 下发禁用全部子 field | `boolean` | `false` |
 | scrollToError | submit 校验失败时滚动到第一个错误字段 | `boolean` | `false` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

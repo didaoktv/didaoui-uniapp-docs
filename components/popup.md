@@ -87,6 +87,24 @@ const show = ref(false)
 </DemoBlock>
 :::
 
+## 原生组件覆盖兜底（nativeSafe）
+
+`video`/`map`/`canvas` 等**原生组件**层级永远在最上层。现代微信基础库默认同层渲染已能让普通 `view` 弹层正确盖住它们；老基础库、抖音端、部分 App 仍可能露馅时，可开 `nativeSafe`：
+
+```vue
+<template>
+  <dd-popup v-model="show" native-safe :native-components="['video']">
+    <view style="padding:40rpx">弹层内容</view>
+  </dd-popup>
+</template>
+```
+
+::: warning 使用边界
+- 仅小程序端遮罩改 `cover-view`；**面板内容（含图标/按钮/输入等富内容）仍依赖同层渲染**，`cover-view` 只能容纳 `cover-view`/`cover-image`，无法承载本库面板。
+- 若原生组件之上必须展示富内容面板，建议：优先依赖同层渲染（默认）、弹层期间隐藏/替换原生组件，或 App 端改用 subNVue。
+- 默认关闭，仅为极端端兜底。
+:::
+
 ## API
 
 ### Props
@@ -105,7 +123,11 @@ const show = ref(false)
 | width | 面板宽度（left/right 位置生效） | `string` | `''` |
 | height | 面板高度（top/bottom 位置生效） | `string` | `''` |
 | closeOnClickOverlay | 点击遮罩是否关闭 | `boolean` | `true` |
+| nativeSafe | 原生组件层级兜底：开启时小程序端遮罩改用 `cover-view`（面板富内容仍依赖同层渲染） | `boolean` | `false` |
+| nativeComponents | 当前页存在的原生组件类型（如 `['video','map']`），非空才启用兜底 | `string[]` | `[]` |
 | zIndex | 层级（遮罩为 zIndex，面板为 zIndex+1） | `number` | `2000` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

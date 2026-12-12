@@ -301,21 +301,18 @@ capsuleWidth.value = menuButton.width + 16
 
 设计稿以 375px 宽为基准时，`1px = 2rpx`。组件库 CSS 变量以 `px` 定义，小程序端可在 `uni.scss` 中以 `rpx` 重定义关键变量。
 
-### 6. 字体加载
+### 6. 字体
 
-Google Fonts CDN 在小程序端不可用，需改用本地字体或系统字体：
+组件库全端统一使用**系统字体栈**，不依赖 Google Fonts 等网络字体，小程序 / App / H5 表现一致，无需按平台分别加载：
 
 ```scss
-/* #ifdef H5 */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap');
-/* #endif */
-
-/* #ifdef MP || APP-PLUS */
-/* 小程序 / App 使用系统字体回退 */
---font-heading: 'PingFang SC', 'Helvetica Neue', sans-serif;
---font-body: 'PingFang SC', 'Helvetica Neue', sans-serif;
-/* #endif */
+/* 与组件库 token 一致（系统字体优先，跨端一致） */
+$dd-font-heading: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+$dd-font-body: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+$dd-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 ```
+
+如需品牌字体，自托管 woff2 并前置到 `$dd-font-body` 即可（小程序端请用本地字体，避免网络字体不可用）。
 
 ### 7. 长按复制
 

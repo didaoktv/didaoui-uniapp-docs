@@ -435,16 +435,51 @@
       }
     },
     {
-      "path": "pages/capsule-button/demo",
+      "path": "pages/navbar/demo",
       "style": {
-        "navigationBarTitleText": "胶囊按钮 DdCapsuleButton",
+        "navigationBarTitleText": "导航栏 DdNavbar",
         "navigationStyle": "custom"
       }
     },
     {
-      "path": "pages/mini-program-navbar/demo",
+      "path": "pages/status-bar/demo",
       "style": {
-        "navigationBarTitleText": "小程序导航栏 DdMiniProgramNavbar",
+        "navigationBarTitleText": "状态栏占位 DdStatusBar",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/navbar-capsule/demo",
+      "style": {
+        "navigationBarTitleText": "导航胶囊 DdNavbarCapsule",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/placeholder/demo",
+      "style": {
+        "navigationBarTitleText": "占位块 DdPlaceholder",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/page/demo",
+      "style": {
+        "navigationBarTitleText": "页面骨架 DdPage",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/scroll-view/demo",
+      "style": {
+        "navigationBarTitleText": "滚动容器 DdScrollView",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/keyboard-avoid/demo",
+      "style": {
+        "navigationBarTitleText": "键盘避让 DdKeyboardAvoid",
         "navigationStyle": "custom"
       }
     },
@@ -746,6 +781,13 @@
       "path": "pages/video/demo",
       "style": {
         "navigationBarTitleText": "视频 DdVideo",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/watermark/demo",
+      "style": {
+        "navigationBarTitleText": "水印 DdWatermark",
         "navigationStyle": "custom"
       }
     }

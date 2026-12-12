@@ -228,6 +228,7 @@ DdGoodsCard 是面向商品下单场景的业务卡片，默认横向布局（�
 | disabled | 置灰且不可点击（售罄等场景） | `boolean` | `false` |
 | thumbMode | 图片裁剪模式，透传 image mode | `string` | `'aspectFill'` |
 | hoverable | 是否启用按压反馈 | `boolean` | `true` |
+| customClass | 根节点自定义类名 | `string` | `''` |
 | customStyle | 自定义根节点样式 | `string` | `''` |
 
 ### Events

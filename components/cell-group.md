@@ -105,6 +105,8 @@ DdListCell 作为子项同样生效：末行发丝线自动去除，`inset` 圆�
 | size | 标题尺寸档（只影响标题排版，不向子 cell 传递） | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` |
 | inset | 是否圆角卡片内嵌 | `boolean` | `false` |
 | border | 是否显示首尾外框发丝线 | `boolean` | `true` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Slots
 

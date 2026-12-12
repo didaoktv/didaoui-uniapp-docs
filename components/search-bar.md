@@ -92,6 +92,8 @@ const kw = ref('')
 | showCancel | 是否显示取消按钮 | `boolean` | `false` |
 | autofocus | 是否自动聚焦 | `boolean` | `false` |
 | disabled | 是否禁用 | `boolean` | `false` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 ### Events
 

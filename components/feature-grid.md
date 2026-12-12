@@ -77,6 +77,8 @@ const items = [
 | iconKey | 图标字段名 | `string` | `'icon'` |
 | colorKey | 背景色字段名 | `string` | `'color'` |
 | itemKey | 唯一标识字段名（用于 key） | `string` | `''` |
+| customClass | 根节点自定义类名 | `string` | `''` |
+| customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
 其中 `FeatureItem` 为 `{ [key: string]: any; label?; icon?; color? }`。
 

@@ -1,10 +1,10 @@
 # 冠军排行卡 DdChampionCard
 
-> 三变体（podium/horizontal/list）排行卡，使用字面量金银铜配色；podium 头像按排名缩放，rank1 带弹跳皇冠；排名徽标为渐变圆形。
+> 三变体（podium/horizontal/list）排行卡，使用字面量金银铜配色；podium 头像按排名缩放，rank1 带弹跳奖章；排名徽标为渐变圆形。
 
 ## 介绍
 
-DdChampionCard 用于业绩排行榜与销售冠军展示。podium 变体以居中列布局承载 TOP3，头像尺寸按排名递减（金/银/铜），rank1 附带弹跳皇冠动画；horizontal 与 list 变体适合第 4 名及之后的行式排名。排名徽标采用金/银/铜渐变圆形。
+DdChampionCard 用于业绩排行榜与销售冠军展示。podium 变体以居中列布局承载 TOP3，头像尺寸按排名递减（金/银/铜），rank1 附带弹跳奖章动画；horizontal 与 list 变体适合第 4 名及之后的行式排名。排名徽标采用金/银/铜渐变圆形。
 
 ## 代码演示
 
@@ -92,7 +92,7 @@ DdChampionCard 用于业绩排行榜与销售冠军展示。podium 变体以居�
 
 ::: tip 最佳实践
 - TOP3 使用 podium 变体，配合金/银/铜（#FFD700/#C0C0C0/#CD7F32）配色。
-- 仅 rank1 显示皇冠。
+- 仅 rank1 显示奖章。
 - 第 4 名及之后使用 horizontal 或 list 变体。
 - 保持头像 + 名称 + 分数的一致呈现。
 :::
