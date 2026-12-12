@@ -4,6 +4,24 @@
 
 ---
 
+## v2.19.0
+
+发布日期：2026-12-12
+
+### ✨ 新增组件
+
+- `dd-pay-sheet` 收银台支付面板：金额 + 渠道单选 + 确认，底部弹层，复用 `dd-popup`。
+- `dd-notice-bar` 通告栏：横向循环滚动，支持左侧图标、可关闭、自定义配色；`scrollable` 关闭时静态展示。
+- `dd-virtual-list` 虚拟列表：固定行高 + 定高容器，只渲染可视区 + 缓冲条数，支持千级数据流畅滚动；作用域插槽 `{ item, index }`，`scroll` / `scrolltolower` 事件。
+- `dd-safe-area` 安全区占位：`bottom` 走 `env(safe-area-inset-bottom)`，`top` 用 JS 读取 `safeAreaInsets.top`（兜底 `statusBarHeight`，解决小程序端 env 恒 0）。
+
+### 🚀 小程序专属能力加强
+
+- `dd-button` 新增 `openType` 及开放能力透传：`openType` 有值时渲染原生 `<button>`，`open-type` / `lang` / `session-from` / `show-message-card` / `send-message-*` 全透传，并转发 `getphonenumber` / `chooseavatar` / `getuserinfo` / `contact` / `share` / `opensetting` / `agreeprivacyauthorization` / `error` 事件；无 `openType` 时仍为原 `<view>`，老用法零改动，H5/App 自动降级为普通按钮。
+- `libs/utils` 新增 `requestSubscribeMessage(tmplIds)`：订阅消息授权轻封装，返回 `{ result, accepted }`，非小程序端返回安全兜底。
+
+---
+
 ## v2.18.1
 
 发布日期：2026-12-10

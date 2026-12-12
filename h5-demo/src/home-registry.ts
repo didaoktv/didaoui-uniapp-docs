@@ -123,9 +123,11 @@ export const homeSections: HomeSection[] = [
       { path: 'pages/workorder-card/demo', name: '工单条目', en: 'WorkorderCard' },
       { path: 'pages/coupon/demo', name: '优惠券', en: 'Coupon', ver: 'v1.2.0' },
       { path: 'pages/price/demo', name: '价格', en: 'Price', ver: 'v1.4.0' },
+      { path: 'pages/notice-bar/demo', name: '通告栏', en: 'NoticeBar', ver: 'v2.19.0' },
       { path: 'pages/qrcode/demo', name: '二维码', en: 'Qrcode' },
       { path: 'pages/submit-bar/demo', name: '提交订单栏', en: 'SubmitBar', ver: 'v1.4.0' },
       { path: 'pages/cart-bar/demo', name: '购物车栏', en: 'CartBar', ver: 'v2.6.0' },
+      { path: 'pages/pay-sheet/demo', name: '收银台支付面板', en: 'PaySheet', ver: 'v2.19.0' },
       { path: 'pages/order-list/demo', name: '订单列表', en: 'OrderList', ver: 'v2.8.0' },
       { path: 'pages/canvas/demo', name: '画布', en: 'Canvas', ver: 'v1.2.0' },
       { path: 'pages/barcode/demo', name: '条形码', en: 'Barcode', ver: 'v1.2.0' },
@@ -158,6 +160,7 @@ export const homeSections: HomeSection[] = [
       { path: 'pages/swipe-action/demo', name: '滑动单元格', en: 'SwipeAction' },
       { path: 'pages/pull-refresh/demo', name: '下拉刷新', en: 'PullRefresh' },
       { path: 'pages/loadmore/demo', name: '触底加载', en: 'Loadmore' },
+      { path: 'pages/virtual-list/demo', name: '虚拟列表', en: 'VirtualList', ver: 'v2.19.0' },
     ],
   },
   {
@@ -166,6 +169,7 @@ export const homeSections: HomeSection[] = [
     comps: [
       { path: 'pages/mini-program-navbar/demo', name: '小程序导航栏', en: 'MiniProgramNavbar' },
       { path: 'pages/capsule-button/demo', name: '胶囊按钮', en: 'CapsuleButton' },
+      { path: 'pages/safe-area/demo', name: '安全区', en: 'SafeArea', ver: 'v2.19.0' },
     ],
   },
 ]

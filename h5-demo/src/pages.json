@@ -596,6 +596,13 @@
       }
     },
     {
+      "path": "pages/pay-sheet/demo",
+      "style": {
+        "navigationBarTitleText": "收银台支付面板 DdPaySheet",
+        "navigationStyle": "custom"
+      }
+    },
+    {
       "path": "pages/order-list/demo",
       "style": {
         "navigationBarTitleText": "订单列表 DdOrderList",
@@ -690,6 +697,27 @@
       "path": "pages/canvas/demo",
       "style": {
         "navigationBarTitleText": "画布 DdCanvas",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/notice-bar/demo",
+      "style": {
+        "navigationBarTitleText": "通告栏 DdNoticeBar",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/virtual-list/demo",
+      "style": {
+        "navigationBarTitleText": "虚拟列表 DdVirtualList",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/safe-area/demo",
+      "style": {
+        "navigationBarTitleText": "安全区 DdSafeArea",
         "navigationStyle": "custom"
       }
     }
