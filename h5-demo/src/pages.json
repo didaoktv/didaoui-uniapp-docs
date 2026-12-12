@@ -720,6 +720,34 @@
         "navigationBarTitleText": "安全区 DdSafeArea",
         "navigationStyle": "custom"
       }
+    },
+    {
+      "path": "pages/area/demo",
+      "style": {
+        "navigationBarTitleText": "省市区选择 DdArea",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/code-input/demo",
+      "style": {
+        "navigationBarTitleText": "分格验证码 DdCodeInput",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/result/demo",
+      "style": {
+        "navigationBarTitleText": "结果页 DdResult",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/video/demo",
+      "style": {
+        "navigationBarTitleText": "视频 DdVideo",
+        "navigationStyle": "custom"
+      }
     }
   ]
 }

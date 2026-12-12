@@ -6,8 +6,6 @@ import DocPhoneSimulator from './components/DocPhoneSimulator.vue'
 import DemoBlock from './components/DemoBlock.vue'
 import PhoneFrame from './components/PhoneFrame.vue'
 import ColorCard from './components/ColorCard.vue'
-import HomeShowcase from './components/HomeShowcase.vue'
-import HomeCategoryGrid from './components/HomeCategoryGrid.vue'
 
 import './custom.css'
 
@@ -22,8 +20,6 @@ export default {
     app.component('DemoBlock', DemoBlock)
     app.component('PhoneFrame', PhoneFrame)
     app.component('ColorCard', ColorCard)
-    app.component('HomeShowcase', HomeShowcase)
-    app.component('HomeCategoryGrid', HomeCategoryGrid)
     app.component('DocPhoneSimulator', DocPhoneSimulator)
   },
 } satisfies Theme

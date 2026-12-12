@@ -4,6 +4,28 @@
 
 ---
 
+## v2.20.0
+
+发布日期：2026-12-12
+
+### ✨ 新增组件
+
+- `dd-area` 省市区三级联动：`dd-cascader` 预设封装，`data`（`AreaNode[]` 树由使用方自备）配 `valueKey` / `labelKey` / `childrenKey`；不内置全量行政区划字典（避免包体膨胀）。
+- `dd-code-input` 分格验证码 / 密码输入：`v-model`、`length` / `focus` / `disabled` / `mask`，填满 emit `finish`；配合 `dd-code-button` 组成验证码流程。
+- `dd-result` 结果页：`status` success/error/warning/info，`title` / `description` / `customStyle` / `customClass`，插槽 icon/title/description/extra。
+- `dd-video` 视频：封装 uni `video`，`src` / `poster` / `controls` / `autoplay` / `muted` / `loop` / `objectFit` / `live` / `initialTime`，emit `play` / `pause` / `ended` / `timeupdate` / `error`。
+
+### 🚀 组件增强
+
+- `dd-image` 新增点击全屏预览 `preview` / `previewList`（走 `uni.previewImage`，默认关闭以保持后向兼容）。
+- `dd-virtual-list` 支持变高行：不传 `itemHeight` 时按实测高度渲染，新增 `estimatedItemHeight` 估算初始位置。
+
+### 📝 文档
+
+- 组件总数 106 → 110；同步 `index.ts` / `llms.txt` / `README` 及文档站各计数。
+
+---
+
 ## v2.19.1
 
 发布日期：2026-12-12
