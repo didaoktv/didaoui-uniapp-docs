@@ -57,13 +57,6 @@
       }
     },
     {
-      "path": "pages/search-bar/demo",
-      "style": {
-        "navigationBarTitleText": "搜索栏 DdSearchBar",
-        "navigationStyle": "custom"
-      }
-    },
-    {
       "path": "pages/slider/demo",
       "style": {
         "navigationBarTitleText": "滑块 DdSlider",
@@ -134,13 +127,6 @@
       }
     },
     {
-      "path": "pages/navigation/demo",
-      "style": {
-        "navigationBarTitleText": "底部导航 DdNavigation",
-        "navigationStyle": "custom"
-      }
-    },
-    {
       "path": "pages/segmented-tab/demo",
       "style": {
         "navigationBarTitleText": "分段器 DdSegmentedTab",
@@ -151,13 +137,6 @@
       "path": "pages/swipeable-tab/demo",
       "style": {
         "navigationBarTitleText": "可滑动标签 DdSwipeableTab",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/drawer/demo",
-      "style": {
-        "navigationBarTitleText": "抽屉 DdDrawer",
         "navigationStyle": "custom"
       }
     },
@@ -267,13 +246,6 @@
       }
     },
     {
-      "path": "pages/list-cell/demo",
-      "style": {
-        "navigationBarTitleText": "列表项 DdListCell",
-        "navigationStyle": "custom"
-      }
-    },
-    {
       "path": "pages/fold/demo",
       "style": {
         "navigationBarTitleText": "折叠容器 DdFold",
@@ -337,30 +309,9 @@
       }
     },
     {
-      "path": "pages/modal/demo",
-      "style": {
-        "navigationBarTitleText": "模态框 DdModal",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/action-sheet/demo",
-      "style": {
-        "navigationBarTitleText": "动作面板 DdActionSheet",
-        "navigationStyle": "custom"
-      }
-    },
-    {
       "path": "pages/toast/demo",
       "style": {
         "navigationBarTitleText": "轻提示 DdToast",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/alert/demo",
-      "style": {
-        "navigationBarTitleText": "警告弹窗 DdAlert",
         "navigationStyle": "custom"
       }
     },
@@ -431,13 +382,6 @@
       "path": "pages/navbar/demo",
       "style": {
         "navigationBarTitleText": "导航栏 DdNavbar",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/status-bar/demo",
-      "style": {
-        "navigationBarTitleText": "状态栏占位 DdStatusBar",
         "navigationStyle": "custom"
       }
     },
@@ -750,23 +694,9 @@
       }
     },
     {
-      "path": "pages/area/demo",
-      "style": {
-        "navigationBarTitleText": "省市区选择 DdArea",
-        "navigationStyle": "custom"
-      }
-    },
-    {
       "path": "pages/code-input/demo",
       "style": {
         "navigationBarTitleText": "分格验证码 DdCodeInput",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/result/demo",
-      "style": {
-        "navigationBarTitleText": "结果页 DdResult",
         "navigationStyle": "custom"
       }
     },

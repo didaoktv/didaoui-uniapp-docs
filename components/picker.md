@@ -136,6 +136,7 @@ const show = ref(false)
 - 设置 title 提供上下文。
 - 关联选择（日期+时间）使用多列。
 - 异步拉取选项时使用 loading 状态。
+- 日期/时间点选择请用 dd-date-picker（内置日历列与格式化），本组件只负责通用数据列。
 :::
 
 ::: warning 注意事项

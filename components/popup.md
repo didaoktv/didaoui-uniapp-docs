@@ -4,7 +4,7 @@
 
 ## 介绍
 
-DdPopup 是通用的弹出层容器，支持 top / bottom / left / right / center 五个弹出位置，覆盖底部面板、侧边抽屉、居中对话框等场景。通过 `v-model` 控制显隐，`position` 切换弹出方向，`round` 开启方向自适应圆角。可配置遮罩、关闭按钮（4 个角位）、安全区适配。提供 open/opened/close/closed 四个时机事件，opened/closed 在过渡完成后触发。
+DdPopup 是通用的弹出层容器，支持 top / bottom / left / right / center 五个弹出位置，覆盖底部面板、侧边抽屉、居中对话框等场景。通过 `v-model` 控制显隐，`position` 切换弹出方向，`round` 开启方向自适应圆角。可配置遮罩、关闭按钮（4 个角位）、安全区适配。提供 open/opened/close/closed 四个时机事件，opened/closed 在过渡完成后触发。传入非空 `items` 时切换为底部动作面板预设（毛玻璃网格，吸收原 `dd-action-sheet`）。
 
 ## 代码演示
 
@@ -87,6 +87,42 @@ const show = ref(false)
 </DemoBlock>
 :::
 
+### 动作面板预设（原 DdActionSheet）
+
+传入非空 `items` 即切换为底部动作面板：毛玻璃背景 + 拖拽把手 + 网格操作项 + 取消按钮，点击项后抛 `select` 并自动关闭。`columns` 控制每行列数（默认 4），`showCancel` / `cancelText` 控制取消按钮，`item.color` / `item.iconColor` 自定义圆底与前景色。
+
+:::demo
+<DemoBlock>
+
+```vue
+<template>
+  <dd-button type="primary" @click="show = true">打开动作面板</dd-button>
+  <dd-popup
+    v-model="show"
+    title="房间操作"
+    :items="items"
+    @select="onSelect"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const show = ref(false)
+const items = [
+  { name: '开房', icon: 'home-o' },
+  { name: '续单', icon: 'clock' },
+  { name: '清扫', icon: 'brush-o' },
+  { name: '解锁', icon: 'lock' },
+]
+function onSelect(item, index) {
+  console.log('选中', item.name, index)
+}
+</script>
+```
+
+</DemoBlock>
+:::
+
 ## 原生组件覆盖兜底（nativeSafe）
 
 `video`/`map`/`canvas` 等**原生组件**层级永远在最上层。现代微信基础库默认同层渲染已能让普通 `view` 弹层正确盖住它们；老基础库、抖音端、部分 App 仍可能露馅时，可开 `nativeSafe`：
@@ -113,6 +149,10 @@ const show = ref(false)
 |------|------|------|--------|
 | modelValue | 是否显示（支持 v-model） | `boolean` | `false` |
 | title | 标题行纯文字（可被 `title` 插槽覆盖） | `string` | `''` |
+| items | 动作面板预设：传入非空数组即渲染 bottom 网格（吸收原 `dd-action-sheet`），忽略默认插槽 | `ActionItem[]` | `[]` |
+| columns | 动作面板每行列数 | `number` | `4` |
+| showCancel | 动作面板是否显示取消按钮 | `boolean` | `true` |
+| cancelText | 动作面板取消按钮文案 | `string` | `'取消'` |
 | position | 弹出位置 | `'top' \| 'bottom' \| 'left' \| 'right' \| 'center'` | `'bottom'` |
 | round | 是否圆角（方向随位置自适应） | `boolean` | `false` |
 | overlay | 是否显示遮罩 | `boolean` | `true` |
@@ -129,6 +169,15 @@ const show = ref(false)
 | customClass | 根节点自定义类名 | `string` | `''` |
 | customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
+ActionItem 结构（动作面板预设）：
+
+| 字段 | 说明 | 类型 |
+|------|------|------|
+| name | 操作名称（必填，无 icon 时取首字作图标） | `string` |
+| icon | 图标名（dd-icon 名称） | `string` |
+| color | 自定义圆底底色（默认金色渐变 + glow） | `string` |
+| iconColor | 圆底内图标 / 首字颜色；浅色底时需传深色避免白字看不清，默认白 | `string` |
+
 ### Events
 
 | 事件名 | 说明 | 回调参数 |
@@ -140,6 +189,7 @@ const show = ref(false)
 | closed | 关闭过渡完成后触发 | 无 |
 | click-overlay | 点击遮罩时触发 | 无 |
 | click-close-icon | 点击关闭按钮时触发 | 无 |
+| select | 动作面板选中某项时触发（触发后自动关闭） | `item: ActionItem, index: number` |
 
 ### Slots
 

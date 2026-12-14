@@ -68,7 +68,7 @@ function onBack() { uni.navigateBack() }
   <dd-navbar title="发现" transparent :border="false">
     <template #below>
       <view style="padding:16rpx">
-        <dd-search-bar placeholder="搜索歌曲、歌手" />
+        <dd-input type="search" placeholder="搜索歌曲、歌手" />
       </view>
     </template>
   </dd-navbar>

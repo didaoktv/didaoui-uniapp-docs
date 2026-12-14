@@ -22,7 +22,7 @@ DdFold 解决「明细列表过长但又不想整块展开」的场景：包厢�
   <view style="background:#0a0a0a;padding:16rpx">
     <dd-fold v-model:expanded="open" :max-height="320">
       <view class="fold-card">
-        <dd-list-cell v-for="i in 8" :key="i" size="xs" :title="`键值行 ${i}`" value="值" />
+        <dd-cell v-for="i in 8" :key="i" size="xs" :title="`键值行 ${i}`" value="值" />
       </view>
     </dd-fold>
   </view>
@@ -55,7 +55,7 @@ const open = ref(false)
       collapse-text="收起明细"
     >
       <view class="fold-card">
-        <dd-list-cell v-for="i in 8" :key="i" size="xs" :title="`键值行 ${i}`" value="值" />
+        <dd-cell v-for="i in 8" :key="i" size="xs" :title="`键值行 ${i}`" value="值" />
       </view>
     </dd-fold>
   </view>
@@ -82,7 +82,7 @@ const open2 = ref(false)
   <view style="background:#222;padding:16rpx">
     <dd-fold v-model:expanded="open3" fade-color="#222">
       <view class="fold-card">
-        <dd-list-cell v-for="i in 8" :key="i" size="xs" :title="`键值行 ${i}`" value="值" />
+        <dd-cell v-for="i in 8" :key="i" size="xs" :title="`键值行 ${i}`" value="值" />
       </view>
     </dd-fold>
   </view>

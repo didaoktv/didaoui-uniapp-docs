@@ -47,22 +47,22 @@ interface Entry {
 // ceiling: 仅覆盖组件库硬编码值；prop 传入的 icon（如 dd-button.icon）不计入
 const entries: Entry[] = [
   // 通用操作
-  { name: 'arrow', group: '通用操作', comps: ['DdCell', 'DdListCell'] },
+  { name: 'arrow', group: '通用操作', comps: ['DdCell'] },
   { name: 'arrow-down', group: '通用操作', comps: ['DdCollapseItem', 'DdStatCard(trend=down)'] },
   { name: 'arrow-left', group: '通用操作', comps: ['DdNavbar'] },
   { name: 'arrow-up', group: '通用操作', comps: ['DdStatCard(trend=up)'] },
   { name: 'back-top', group: '通用操作', comps: ['DdBacktop'] },
-  { name: 'cross', group: '通用操作', comps: ['DdModal', 'DdInput', 'DdPopup', 'DdField', 'DdSearchBar', 'DdUpload', 'DdTag'] },
+  { name: 'cross', group: '通用操作', comps: ['DdDialog', 'DdInput', 'DdPopup', 'DdField', 'DdSearchBar', 'DdUpload', 'DdTag'] },
   { name: 'ellipsis', group: '通用操作', comps: ['DdNavbarCapsule'] },
   { name: 'minus', group: '通用操作', comps: ['DdStepper'] },
   { name: 'plus', group: '通用操作', comps: ['DdUpload', 'DdStepper'] },
   // 状态反馈
-  { name: 'fail', group: '状态反馈', comps: ['DdAlert(type=error)', 'DdToast(type=error)'] },
-  { name: 'info', group: '状态反馈', comps: ['DdAlert(type=info)'] },
-  { name: 'question', group: '状态反馈', comps: ['DdAlert(type=confirm)'] },
+  { name: 'fail', group: '状态反馈', comps: ['DdDialog(iconType=error)', 'DdToast(type=error)'] },
+  { name: 'info', group: '状态反馈', comps: ['DdDialog(iconType=info)'] },
+  { name: 'question', group: '状态反馈', comps: ['DdDialog(iconType=confirm)'] },
   { name: 'star', group: '状态反馈', comps: ['DdRate'] },
-  { name: 'success', group: '状态反馈', comps: ['DdAlert(type=success)', 'DdToast(type=success)'] },
-  { name: 'warning', group: '状态反馈', comps: ['DdAlert(type=warning)', 'DdToast(type=warning)'] },
+  { name: 'success', group: '状态反馈', comps: ['DdDialog(iconType=success)', 'DdToast(type=success)'] },
+  { name: 'warning', group: '状态反馈', comps: ['DdDialog(iconType=warning)', 'DdToast(type=warning)'] },
   // 服务功能 / 媒体
   { name: 'photo-fail', group: '媒体', comps: ['DdImage'] },
   { name: 'search', group: '服务功能', comps: ['DdNavbar', 'DdSearchBar'] },

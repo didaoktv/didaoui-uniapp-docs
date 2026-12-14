@@ -28,7 +28,7 @@
         <dd-navbar :fixed="false" :safe-area-inset-top="false" transparent :border="false" title="发现">
           <template #below>
             <view class="below">
-              <dd-search-bar placeholder="搜索歌曲、歌手" />
+              <dd-input type="search" placeholder="搜索歌曲、歌手" />
             </view>
           </template>
         </dd-navbar>

@@ -14,6 +14,14 @@
     </view>
 
     <view class="demo-section">
+      <text class="demo-title">搜索栏预设 Search（type=search + round）</text>
+      <view class="demo-col">
+        <dd-input v-model="search" type="search" round placeholder="搜歌名 / 歌手" />
+        <dd-input v-model="searchAuto" type="search" round autofocus placeholder="进入即聚焦" />
+      </view>
+    </view>
+
+    <view class="demo-section">
       <text class="demo-title">清除 Clearable</text>
       <view class="demo-col">
         <dd-input v-model="clear1" clearable placeholder="可清除输入" />
@@ -68,6 +76,7 @@ import { DdInput, DdToast } from '@didaoktv/didaoui-uniapp'
 const text1 = ref('张先生')
 const pwd = ref('123456')
 const search = ref('')
+const searchAuto = ref('')
 const num = ref('')
 const amount = ref('')
 const clear1 = ref('可清除')

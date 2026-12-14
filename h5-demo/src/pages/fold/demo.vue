@@ -6,7 +6,7 @@
       <text class="demo-title">基础 Basic</text>
       <dd-fold v-model:expanded="open">
         <view class="fold-card">
-          <dd-list-cell
+          <dd-cell
             v-for="i in 8"
             :key="i"
             size="xs"
@@ -28,7 +28,7 @@
         collapse-text="收起明细"
       >
         <view class="fold-card">
-          <dd-list-cell
+          <dd-cell
             v-for="i in 8"
             :key="i"
             size="xs"
@@ -43,8 +43,8 @@
       <text class="demo-title">短内容不折叠 Short</text>
       <dd-fold v-model:expanded="open3">
         <view class="fold-card">
-          <dd-list-cell size="xs" title="单号" value="OD26102900010001" />
-          <dd-list-cell size="xs" title="来源" value="店员代点" />
+          <dd-cell size="xs" title="单号" value="OD26102900010001" />
+          <dd-cell size="xs" title="来源" value="店员代点" />
         </view>
       </dd-fold>
       <text class="demo-note">两行远低于折叠高度，不会出现渐变与展开入口</text>
@@ -55,7 +55,7 @@
       <view class="tint-bg">
         <dd-fold v-model:expanded="open4" fade-color="#222">
           <view class="fold-card">
-            <dd-list-cell
+            <dd-cell
               v-for="i in 8"
               :key="i"
               size="xs"

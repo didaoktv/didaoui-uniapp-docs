@@ -55,7 +55,7 @@ DdPlaceholder 把各库 NavBar 内部的 `placeholder` 布尔抽象成独立积�
 
 ::: tip 选型
 - 固定导航栏下方占位 → `type="navbar"`（比手写固定 px 更可靠）。
-- 仅状态栏占位 → `type="status-bar"` 或直接用 `dd-status-bar`。
+- 仅状态栏占位 → `type="status-bar"`。
 - 任意高度间距 → `type="custom"` + `height`。
 :::
 

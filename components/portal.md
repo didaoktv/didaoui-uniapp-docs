@@ -4,7 +4,7 @@
 
 ## 介绍
 
-DdPortal 把插槽内容提升到页面根节点，规避 `transform` / `filter` / `backdrop-filter` 祖先对 `position:fixed` 的包含块劫持。库内弹层组件（Dialog / Popup / Modal / Alert / ActionSheet / Drawer / Toast / Loading / Overlay / Picker / DatePicker / DropdownMenu 等）均经此传送。
+DdPortal 把插槽内容提升到页面根节点，规避 `transform` / `filter` / `backdrop-filter` 祖先对 `position:fixed` 的包含块劫持。库内弹层组件（Dialog / Popup / Toast / Loading / Overlay / Picker / DatePicker / DropdownMenu 等）均经此传送。
 
 ## 代码演示
 

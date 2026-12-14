@@ -1,10 +1,10 @@
 # 单元格 DdCell
 
-> 列表单元格，支持 sm/md/lg 三档尺寸、可选必填星号，isLink 控制箭头并门控 click 触发。
+> 列表单元格，支持 xs/sm/md/lg 四档尺寸、可选必填星号，isLink 或 arrow 控制箭头并门控 click 触发。
 
 ## 介绍
 
-DdCell 是结构化的列表行，由左侧图标、中部标题 + 描述（label）、右侧数值 + 箭头组成。支持 `sm`/`md`/`lg` 三档尺寸（行高与字号同步缩放），`required` 显示红色星号，`isLink` 渲染箭头并仅在开启时向外抛 click。`arrowDirection` 控制箭头朝向，`center` 控制垂直对齐，`borderless` 去除底部分割线。
+DdCell 是结构化的列表行，由左侧图标、中部标题 + 描述（label / subtitle）、右侧数值 + 箭头组成。支持 `xs`/`sm`/`md`/`lg` 四档尺寸（行高与字号同步缩放），`required` 显示红色星号，`isLink`（或单独 `arrow`）渲染箭头。`arrowDirection` 控制箭头朝向，`center` 控制垂直对齐，`border`（默认 `true`）控制底部分割线，设为 `false` 去除。次级描述既可用 `label` 也可用等价的 `subtitle`（兼容原列表单元格的命名）。
 
 ## 代码演示
 
@@ -95,14 +95,16 @@ DdCell 是结构化的列表行，由左侧图标、中部标题 + 描述（labe
 |------|------|------|--------|
 | title | 标题文字 | `string` | `''` |
 | label | 标题下方的描述文字 | `string` | `''` |
+| subtitle | 标题下方的描述文字（与 label 等价，二选一即可） | `string` | `''` |
 | value | 右侧数值文字 | `string` | `''` |
 | icon | 左侧图标字符 | `string` | `''` |
 | size | 尺寸档（竖直留白 4/8/12/16px + 字号 12/12/14/16px，实测行高约 28.4/36.4/47.8/59.2px；`xs` 低于触控下限，仅限非交互展示） | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` |
-| isLink | 是否为导航行（渲染箭头，开启 click） | `boolean` | `false` |
+| isLink | 是否为导航行（渲染箭头并渲染点击反馈） | `boolean` | `false` |
+| arrow | 单独显示右侧箭头（不开启 isLink 跳转语义时也可显示箭头） | `boolean` | `false` |
 | arrowDirection | 箭头方向 | `'left' \| 'right' \| 'up' \| 'down'` | `'right'` |
 | required | 是否必填（显示红色星号） | `boolean` | `false` |
 | center | 是否垂直居中 | `boolean` | `false` |
-| borderless | 是否去除底部分割线 | `boolean` | `false` |
+| border | 是否显示底部分割线 | `boolean` | `true` |
 | customClass | 根节点自定义类名 | `string` | `''` |
 | customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 
@@ -118,6 +120,7 @@ DdCell 是结构化的列表行，由左侧图标、中部标题 + 描述（labe
 |------|------|
 | icon | 自定义左侧图标（优先于 icon prop） |
 | label | 自定义描述内容（优先于 label prop） |
+| subtitle | 自定义描述内容（与 label 插槽等价，label 插槽优先） |
 | value | 自定义右侧数值内容（优先于 value prop） |
 | right-icon | 右侧图标区，位于数值与箭头之间 |
 
@@ -138,7 +141,7 @@ DdCell 是结构化的列表行，由左侧图标、中部标题 + 描述（labe
 
 > 最小化的分组单元格容器，裁剪为 radius-lg 圆角并去除最后一个子元素的底边框，保证圆角处干净无溢出。
 
-DdCellGroup 用于将多个 `dd-cell` 或 `dd-list-cell` 组织为带圆角的分组区块。可选的 `title` 作为分节标题，body 区域裁剪溢出并自动隐藏最后一项的底部分割线，避免在圆角处出现多余边线。
+DdCellGroup 用于将多个 `dd-cell` 组织为带圆角的分组区块。可选的 `title` 作为分节标题，body 区域裁剪溢出并自动隐藏最后一项的底部分割线，避免在圆角处出现多余边线。
 
 ### 代码演示
 
@@ -164,7 +167,7 @@ DdCellGroup 用于将多个 `dd-cell` 或 `dd-list-cell` 组织为带圆角的�
 
 #### 多分组
 
-多个 cell-group 上下排列，配合 list-cell 混合使用。
+多个 cell-group 上下排列。
 
 :::demo
 <DemoBlock>
@@ -173,12 +176,12 @@ DdCellGroup 用于将多个 `dd-cell` 或 `dd-list-cell` 组织为带圆角的�
 <template>
   <view style="display:flex;flex-direction:column;gap:16rpx">
     <dd-cell-group title="账户">
-      <dd-list-cell title="会员等级" value="黄金" is-link />
-      <dd-list-cell title="账户余额" value="¥128.00" is-link />
+      <dd-cell title="会员等级" value="黄金" is-link />
+      <dd-cell title="账户余额" value="¥128.00" is-link />
     </dd-cell-group>
     <dd-cell-group title="其它">
-      <dd-list-cell title="消息通知" is-link />
-      <dd-list-cell title="帮助中心" is-link />
+      <dd-cell title="消息通知" is-link />
+      <dd-cell title="帮助中心" is-link />
     </dd-cell-group>
   </view>
 </template>
@@ -201,7 +204,7 @@ DdCellGroup 用于将多个 `dd-cell` 或 `dd-list-cell` 组织为带圆角的�
 | 名称 | 说明 |
 |------|------|
 | title | 自定义标题内容（优先于 title prop） |
-| default | 分组内容，通常放置 `dd-cell` 或 `dd-list-cell` |
+| default | 分组内容，通常放置 `dd-cell` |
 
 ### 设计规范
 

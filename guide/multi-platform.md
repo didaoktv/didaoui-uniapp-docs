@@ -226,7 +226,8 @@ const platform = 'app-plus'
 
 ```vue
 <template>
-  <dd-search-bar
+  <dd-input
+    type="search"
     v-model="keyword"
     placeholder="搜索歌曲、歌手"
   />
@@ -236,7 +237,7 @@ const platform = 'app-plus'
 ```scss
 /* 小程序端搜索框需禁用原生键盘的「搜索」按钮样式 */
 /* #ifdef MP */
-.dd-search-bar input[type="search"]::-webkit-search-decoration {
+.dd-input__inner[type="search"]::-webkit-search-decoration {
   display: none;
 }
 /* #endif */

@@ -4,7 +4,7 @@
 
 ## 介绍
 
-DdInput 是统一的文本输入控件，支持 text、password、search、number、digit 五种类型（digit 为带小数点的数字键盘，适合金额/时长等输入）。聚焦时金色边框 + 发光形成品牌识别，错误状态以红色边框 + 红色发光提示校验失败。`clearable` 提供一键清空，`showPassword` 在密码框中提供可见性切换。password 类型使用 uni 原生 password 布尔属性以兼容多端，search 类型在小程序端降级为 text。
+DdInput 是统一的文本输入控件，支持 text、password、search、number、digit 五种类型（digit 为带小数点的数字键盘，适合金额/时长等输入）。聚焦时金色边框 + 发光形成品牌识别，错误状态以红色边框 + 红色发光提示校验失败。`clearable` 提供一键清空，`showPassword` 在密码框中提供可见性切换。password 类型使用 uni 原生 password 布尔属性以兼容多端，search 类型在小程序端降级为 text。`type="search"` 时自动前置搜索图标、自动显示清空按钮并在确认键抛 `search`，配合 `round` 即为搜索栏（吸收原 `dd-search-bar`）。
 
 ## 代码演示
 
@@ -100,6 +100,46 @@ const phone = ref('138')
 </DemoBlock>
 :::
 
+### 搜索栏预设（原 DdSearchBar）
+
+`type="search"` 时自动前置搜索图标、自动显示清空按钮，点击键盘搜索键抛 `search`；搭配 `round` 得到胶囊搜索框，`autofocus` 进入即聚焦。取消按钮等外围元素由消费方在输入框外自行组合（如并排放置 `dd-button`）。
+
+:::demo
+<DemoBlock>
+
+```vue
+<template>
+  <view>
+    <dd-input
+      v-model="keyword"
+      type="search"
+      round
+      placeholder="搜歌名 / 歌手"
+      @search="onSearch"
+    />
+    <dd-input
+      v-model="keyword2"
+      type="search"
+      round
+      autofocus
+      placeholder="进入即聚焦"
+    />
+  </view>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const keyword = ref('')
+const keyword2 = ref('')
+function onSearch(val) {
+  console.log('搜索', val)
+}
+</script>
+```
+
+</DemoBlock>
+:::
+
 ## API
 
 ### Props
@@ -114,6 +154,8 @@ const phone = ref('138')
 | showPassword | 是否显示密码可见性切换（仅 type=password 有效） | `boolean` | `false` |
 | error | 是否错误状态 | `boolean` | `false` |
 | maxlength | 最大输入长度，-1 为不限制 | `number` | `-1` |
+| round | 胶囊圆角（搜索框常用） | `boolean` | `false` |
+| autofocus | 进入即自动聚焦 | `boolean` | `false` |
 
 ### Events
 

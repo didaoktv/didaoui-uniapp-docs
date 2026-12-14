@@ -1,10 +1,10 @@
 # 对话框 DdDialog
 
-> 无 Teleport（小程序兼容）——页面级 fixed 居中，双 Transition 实现遮罩淡入 + 卡片缩放；round-button 主题用堆叠金色填充胶囊替代分隔线按钮。
+> 三合一浮层：居中卡片（默认）/ 底部上滑面板（placement=bottom）/ 语义告警（iconType）合为一体，吸收原 DdModal 与 DdAlert。页面级 fixed 居中，round-button 与告警模式用胶囊按钮。
 
 ## 介绍
 
-DdDialog 是轻量确认对话框，通过 `v-model` 控制显隐，`title` / `message` 配置内容。提供 default（分隔线按钮）与 round-button（堆叠胶囊按钮）两种主题。为兼容小程序，未使用 Teleport，采用页面级 fixed 定位居中。默认仅显示确认按钮，可开启取消按钮形成双按钮组合。当不传 `message` 时，body 区域渲染 default 插槽，支持自定义内容。
+DdDialog 是通用对话框，通过 `v-model` 控制显隐，`title` / `message` 配置内容。提供 default（分隔线按钮）与 round-button（堆叠胶囊按钮）两种主题。`placement="bottom"` 切换为底部上滑面板（自带拖拽把手 + 安全区适配，吸收原 DdModal bottom-sheet）；`iconType` 设置语义图标后转为告警式（112rpx 渐变图标圆 + 横向胶囊按钮，吸收原 DdAlert）。为兼容小程序，未使用 Teleport，采用页面级 fixed 定位。默认仅显示确认按钮，可开启取消按钮形成双按钮组合。当不传 `message` 时，body 区域渲染 default 插槽，支持自定义内容；`header`/`footer` 插槽可自定义头部与底部操作区。
 
 ## 代码演示
 
@@ -94,6 +94,107 @@ const show = ref(false)
 </DemoBlock>
 :::
 
+### 底部面板（placement="bottom"）
+
+`placement="bottom"` 从底部上滑，自带拖拽把手与底部安全区适配，适合移动端操作列表。底部操作区可放默认按钮或 `footer` 插槽。
+
+:::demo
+<DemoBlock>
+
+```vue
+<template>
+  <dd-button type="primary" @click="show = true">选择支付方式</dd-button>
+  <dd-dialog v-model="show" placement="bottom" title="选择支付方式" show-cancel-button>
+    <view style="padding:24rpx 0">
+      <dd-cell title="微信支付" value="推荐" />
+      <dd-cell title="支付宝" />
+      <dd-cell title="余额支付" value="¥ 128.00" />
+    </view>
+  </dd-dialog>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const show = ref(false)
+</script>
+```
+
+</DemoBlock>
+:::
+
+### 语义告警（iconType）
+
+`icon-type` 设置后卡片转为告警式：112rpx 渐变图标圆 + 横向胶囊按钮。五种语义：info / success / warning / error / confirm。
+
+:::demo
+<DemoBlock>
+
+```vue
+<template>
+  <view style="display:flex;gap:16rpx;flex-wrap:wrap">
+    <dd-button type="danger" @click="del = true">删除</dd-button>
+    <dd-button type="primary" @click="ok = true">提交</dd-button>
+  </view>
+  <dd-dialog
+    v-model="del"
+    icon-type="confirm"
+    title="确认删除？"
+    message="删除后不可恢复，请谨慎操作"
+    show-cancel-button
+    confirm-button-text="删除"
+  />
+  <dd-dialog
+    v-model="ok"
+    icon-type="success"
+    title="预订成功"
+    message="请提前 15 分钟到店确认房台"
+    confirm-button-text="知道了"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const del = ref(false)
+const ok = ref(false)
+</script>
+```
+
+</DemoBlock>
+:::
+
+### 关闭按钮与自定义插槽
+
+`show-close` 显示右上角关闭按钮；`header` / `footer` 插槽可替换头部与底部操作区。
+
+:::demo
+<DemoBlock>
+
+```vue
+<template>
+  <dd-button type="primary" @click="show = true">自定义弹层</dd-button>
+  <dd-dialog v-model="show" show-close width="600rpx">
+    <template #header>
+      <text style="font-weight:700">自定义标题</text>
+    </template>
+    <view>这里是自定义 body 内容。</view>
+    <template #footer>
+      <view style="display:flex;gap:16rpx;padding-top:16rpx">
+        <dd-button type="secondary" @click="show = false">取消</dd-button>
+        <dd-button type="primary" @click="show = false">确定</dd-button>
+      </view>
+    </template>
+  </dd-dialog>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const show = ref(false)
+</script>
+```
+
+</DemoBlock>
+:::
+
 ## API
 
 ### Props
@@ -104,6 +205,9 @@ const show = ref(false)
 | title | 标题（为空时不显示头部） | `string` | `''` |
 | message | 文案（为空时渲染 default 插槽） | `string` | `''` |
 | theme | 主题：default 分隔线按钮 / round-button 胶囊按钮 | `'default' \| 'round-button'` | `'default'` |
+| placement | 展示位置：center 居中卡片 / bottom 底部上滑面板 | `'center' \| 'bottom'` | `'center'` |
+| iconType | 语义图标（设置后转告警式：图标圆 + 胶囊按钮） | `'' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'confirm'` | `''` |
+| showClose | 是否显示右上角关闭按钮 | `boolean` | `false` |
 | showConfirmButton | 是否显示确认按钮 | `boolean` | `true` |
 | showCancelButton | 是否显示取消按钮 | `boolean` | `false` |
 | confirmButtonText | 确认按钮文案 | `string` | `'确认'` |
@@ -129,6 +233,8 @@ const show = ref(false)
 | 名称 | 说明 |
 |------|------|
 | default | 自定义 body 内容（message 为空时渲染） |
+| header | 自定义头部（覆盖 title） |
+| footer | 自定义底部操作区（覆盖默认按钮） |
 
 ## 设计规范
 
