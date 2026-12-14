@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="触底加载" />
+  <dd-navbar title="触底加载" />
   <view class="demo-page">
 
     <dd-swipeable-tab

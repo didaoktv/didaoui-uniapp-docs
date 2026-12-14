@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="分割线" />
+  <dd-navbar title="分割线" />
   <view class="demo-page">
 
     <view class="demo-section">

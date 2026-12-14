@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="优惠券" />
+  <dd-navbar title="优惠券" />
   <view class="demo-page">
 
     <!-- 形状 shape（券直接放在页面底色上，打孔与背景融合） -->

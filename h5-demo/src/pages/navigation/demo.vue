@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="底部导航" />
+  <dd-navbar title="底部导航" />
   <view class="demo-page">
 
     <view class="demo-section">

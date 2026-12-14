@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="订单列表" />
+  <dd-navbar title="订单列表" />
   <view class="demo-page">
 
     <!-- 场景切换 -->

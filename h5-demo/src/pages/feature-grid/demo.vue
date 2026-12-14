@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="功能网格" />
+  <dd-navbar title="功能网格" />
   <view class="demo-page">
 
     <view class="demo-section">

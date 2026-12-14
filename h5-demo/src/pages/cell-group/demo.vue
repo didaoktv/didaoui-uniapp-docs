@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="单元格分组" />
+  <dd-navbar title="单元格分组" />
   <view class="demo-page">
 
     <view class="demo-section">

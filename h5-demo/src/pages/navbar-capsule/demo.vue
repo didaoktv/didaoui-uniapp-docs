@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="导航胶囊" />
+  <dd-navbar title="导航胶囊" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">双按钮（返回 + 更多）</text>
@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import { DdNavbarCapsule, DdNavbar, DdTopNavbar } from '@didaoktv/didaoui-uniapp'
+import { DdNavbarCapsule, DdNavbar } from '@didaoktv/didaoui-uniapp'
 
 function onBack() {
   uni.showToast({ title: '返回', icon: 'none' })

@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="警告弹窗" />
+  <dd-navbar title="警告弹窗" />
   <view class="demo-page">
 
     <view class="demo-section">

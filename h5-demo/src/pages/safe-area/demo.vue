@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="安全区" />
+  <dd-navbar title="安全区" />
   <view class="demo-page">
 
     <view class="demo-section">
@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { DdSafeArea, DdTopNavbar } from '@didaoktv/didaoui-uniapp'
+import { DdSafeArea } from '@didaoktv/didaoui-uniapp'
 </script>
 
 <style scoped>

@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="侧边栏子项" />
+  <dd-navbar title="侧边栏子项" />
   <view class="demo-page">
 
     <!-- 子项属性 -->

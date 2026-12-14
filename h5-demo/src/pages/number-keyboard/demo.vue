@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="数字键盘" />
+  <dd-navbar title="数字键盘" />
   <view class="demo-page">
 
     <view class="demo-section">

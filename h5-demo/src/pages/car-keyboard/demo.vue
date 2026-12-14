@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="车牌键盘" />
+  <dd-navbar title="车牌键盘" />
   <view class="demo-page">
 
     <view class="demo-section">

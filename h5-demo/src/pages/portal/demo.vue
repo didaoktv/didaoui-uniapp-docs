@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="传送门" />
+  <dd-navbar title="传送门" />
   <view class="demo-page">
 
     <view class="demo-section">

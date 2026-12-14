@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="折叠面板" />
+  <dd-navbar title="折叠面板" />
   <view class="demo-page">
 
     <view class="demo-section">

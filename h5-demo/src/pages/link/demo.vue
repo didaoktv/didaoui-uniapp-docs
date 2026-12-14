@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="超链接" />
+  <dd-navbar title="超链接" />
   <view class="demo-page">
 
     <!-- 基础链接 -->

@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="弹出层" />
+  <dd-navbar title="弹出层" />
   <view class="demo-page">
 
     <view class="demo-section">

@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="海报" />
+  <dd-navbar title="海报" />
   <view class="demo-page">
 
     <!-- 海报配置说明 -->

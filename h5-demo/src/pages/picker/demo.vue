@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="选择器" />
+  <dd-navbar title="选择器" />
   <view class="demo-page">
 
     <view class="demo-section">

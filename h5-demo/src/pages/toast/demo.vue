@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="轻提示" />
+  <dd-navbar title="轻提示" />
   <view class="demo-page">
 
     <view class="demo-section">

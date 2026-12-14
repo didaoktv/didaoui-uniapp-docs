@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="二维码" />
+  <dd-navbar title="二维码" />
   <view class="demo-page">
 
     <view class="demo-section">

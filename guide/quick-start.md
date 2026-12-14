@@ -104,7 +104,7 @@ page {
 ```
 
 ::: warning 小程序导航栏
-小程序原生导航栏无法直接用 CSS 变量。`navigationBarBackgroundColor` 需写死 hex 值（`#0A0A0A` = `--didao-neutral-900`）。如需玻璃质感导航栏，使用自定义导航栏组件（见 [Mini Program NavBar](../components/mini-program-navbar.md)）。
+小程序原生导航栏无法直接用 CSS 变量。`navigationBarBackgroundColor` 需写死 hex 值（`#0A0A0A` = `--didao-neutral-900`）。如需玻璃质感导航栏，使用自定义导航栏组件（见 [Navbar](../components/navbar.md)）。
 :::
 
 ---

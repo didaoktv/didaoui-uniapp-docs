@@ -4,7 +4,7 @@
 
 ## 介绍
 
-DdTabbar 是底部固定标签栏容器，需配合 `dd-tabbar-item` 子组件使用。容器通过 provide/inject 向子项注入激活状态、激活/未激活颜色、注册函数与点击回调，子项自动注册并响应激活变化。`fixed` 默认固定底部，`placeholder` 渲染同尺寸占位防止内容被遮挡，`safeAreaInsetBottom` 适配 iPhone X+ 安全区。`activeColor` / `inactiveColor` 可自定义品牌色。
+DdTabbar 是底部固定标签栏容器，需配合 `dd-tabbar-item` 子组件使用。容器通过 provide/inject 向子项注入激活状态、激活/未激活颜色、注册函数与点击回调，子项自动注册并响应激活变化。`fixed` 默认固定底部，`placeholder` 渲染同尺寸占位防止内容被遮挡，`safeAreaInsetBottom` 适配 iPhone X+ 安全区。`activeColor` / `inactiveColor` 可自定义品牌色。`round` + `floating` 可切换为悬浮胶囊外壳，`activeBg` 让选中项带整项底色胶囊。
 
 ## 代码演示
 
@@ -83,6 +83,40 @@ const active = ref('song')
 </DemoBlock>
 :::
 
+### 悬浮胶囊外壳
+
+`round` 大圆角裁剪 + `floating` 不贴边投影 + `active-bg` 选中项托底胶囊，即可还原悬浮式底部导航。
+
+:::demo
+<DemoBlock>
+
+```vue
+<template>
+  <dd-tabbar
+    v-model="active"
+    round
+    floating
+    active-bg="rgba(0,0,0,0.06)"
+    active-color="#FF4D4F"
+    inactive-color="#171717"
+  >
+    <dd-tabbar-item icon="🏠" label="首页" />
+    <dd-tabbar-item icon="🧭" label="逛" />
+    <dd-tabbar-item icon="💬" label="消息" :badge="1" />
+    <dd-tabbar-item icon="🛒" label="购物车" :badge="76" />
+    <dd-tabbar-item icon="👤" label="我的" />
+  </dd-tabbar>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+const active = ref(0)
+</script>
+```
+
+</DemoBlock>
+:::
+
 ## API
 
 ### Props
@@ -91,11 +125,14 @@ const active = ref('song')
 |------|------|------|--------|
 | modelValue (v-model) | 当前激活项标识（name 或索引） | `string \| number` | `0` |
 | fixed | 是否固定底部 | `boolean` | `true` |
-| border | 是否显示顶部细线 | `boolean` | `true` |
+| border | 是否显示顶部细线（round 时自动关闭） | `boolean` | `true` |
 | placeholder | fixed 时是否渲染占位元素 | `boolean` | `true` |
 | safeAreaInsetBottom | 是否适配底部安全区 | `boolean` | `true` |
 | activeColor | 激活态颜色 | `string` | `'#F5A623'` |
 | inactiveColor | 未激活态颜色 | `string` | `'#9E9E9E'` |
+| round | 胶囊外壳：大圆角 + 溢出裁剪，自动去顶线 | `boolean` | `false` |
+| floating | 悬浮：左右/底部留白 + 投影（安全区计入底部偏移） | `boolean` | `false` |
+| activeBg | 选中项整项背景胶囊色（下发给 item），空则无 | `string` | `''` |
 | customClass | 根节点自定义类名 | `string` | `''` |
 | customStyle | 根节点自定义样式 | `Record<string, string \| number> \| string` | `''` |
 

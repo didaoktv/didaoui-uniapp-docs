@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="结果页" />
+  <dd-navbar title="结果页" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">状态 Status</text>

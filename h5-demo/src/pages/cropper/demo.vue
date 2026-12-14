@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="图片裁剪" />
+  <dd-navbar title="图片裁剪" />
   <view class="demo-page">
 
     <!-- 基础用法 -->

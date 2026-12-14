@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="动作面板" />
+  <dd-navbar title="动作面板" />
   <view class="demo-page">
 
     <view class="demo-section">

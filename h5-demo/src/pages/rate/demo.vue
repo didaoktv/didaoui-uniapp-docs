@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="评分" />
+  <dd-navbar title="评分" />
   <view class="demo-page">
 
     <view class="demo-section">

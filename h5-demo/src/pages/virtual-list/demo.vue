@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="虚拟列表" />
+  <dd-navbar title="虚拟列表" />
   <view class="demo-page">
 
     <view class="demo-section">
@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DdVirtualList, DdTopNavbar } from '@didaoktv/didaoui-uniapp'
+import { DdVirtualList } from '@didaoktv/didaoui-uniapp'
 
 interface Song {
   name: string

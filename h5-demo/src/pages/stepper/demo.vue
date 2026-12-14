@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="步进器" />
+  <dd-navbar title="步进器" />
   <view class="demo-page">
 
     <view class="demo-section">

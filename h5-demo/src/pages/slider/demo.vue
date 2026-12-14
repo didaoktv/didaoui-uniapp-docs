@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="滑块" />
+  <dd-navbar title="滑块" />
   <view class="demo-page">
 
     <view class="demo-section">

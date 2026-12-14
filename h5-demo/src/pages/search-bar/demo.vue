@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="搜索栏" />
+  <dd-navbar title="搜索栏" />
   <view class="demo-page">
 
     <view class="demo-section">

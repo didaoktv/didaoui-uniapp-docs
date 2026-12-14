@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="条形码" />
+  <dd-navbar title="条形码" />
   <view class="demo-page">
 
     <!-- 基础 CODE128 -->

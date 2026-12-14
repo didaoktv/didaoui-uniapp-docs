@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="瀑布流" />
+  <dd-navbar title="瀑布流" />
   <view class="demo-page">
 
     <view class="demo-section">

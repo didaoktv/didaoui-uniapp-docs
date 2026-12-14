@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="富文本解析器" />
+  <dd-navbar title="富文本解析器" />
   <view class="demo-page">
 
     <!-- 基础 HTML -->

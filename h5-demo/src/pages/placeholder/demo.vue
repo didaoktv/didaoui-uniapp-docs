@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="占位块" />
+  <dd-navbar title="占位块" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">导航栏等高占位</text>
@@ -30,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import { DdPlaceholder, DdTopNavbar } from '@didaoktv/didaoui-uniapp'
+import { DdPlaceholder } from '@didaoktv/didaoui-uniapp'
 </script>
 
 <style scoped>

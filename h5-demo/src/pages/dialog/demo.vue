@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="对话框" />
+  <dd-navbar title="对话框" />
   <view class="demo-page">
 
     <view class="demo-section">

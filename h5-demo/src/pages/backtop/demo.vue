@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="回到顶部" />
+  <dd-navbar title="回到顶部" />
   <view class="demo-page">
 
     <dd-swipeable-tab

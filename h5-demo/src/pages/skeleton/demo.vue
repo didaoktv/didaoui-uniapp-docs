@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="骨架屏" />
+  <dd-navbar title="骨架屏" />
   <view class="demo-page">
 
     <view class="demo-section">

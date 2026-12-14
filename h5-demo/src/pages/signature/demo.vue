@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="签名" />
+  <dd-navbar title="签名" />
   <view class="demo-page">
 
     <!-- 基础签名 -->

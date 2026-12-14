@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="侧边栏导航" />
+  <dd-navbar title="侧边栏导航" />
   <view class="demo-page">
 
     <!-- 基础用法 -->

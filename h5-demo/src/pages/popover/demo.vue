@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="气泡菜单" />
+  <dd-navbar title="气泡菜单" />
   <view class="demo-page">
 
     <view class="demo-section">

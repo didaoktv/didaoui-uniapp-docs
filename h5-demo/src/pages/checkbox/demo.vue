@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="复选框" />
+  <dd-navbar title="复选框" />
   <view class="demo-page">
 
     <view class="demo-section">

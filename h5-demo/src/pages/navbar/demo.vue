@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="导航栏" />
+  <dd-navbar title="导航栏" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">基础（返回 + 标题）</text>
@@ -93,7 +93,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DdNavbar, DdTopNavbar, DdSearchBar } from '@didaoktv/didaoui-uniapp'
+import { DdNavbar, DdSearchBar } from '@didaoktv/didaoui-uniapp'
 
 const largeScroll = ref(0)
 const frostScroll = ref(0)

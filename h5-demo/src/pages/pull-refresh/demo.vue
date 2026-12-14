@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="下拉刷新" />
+  <dd-navbar title="下拉刷新" />
   <view class="demo-page">
 
     <dd-swipeable-tab

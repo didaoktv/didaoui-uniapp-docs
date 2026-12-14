@@ -18,10 +18,16 @@
 - `dd-status-bar` 状态栏占位：按系统状态栏高度自适应占位，兼容各端。
 - `dd-placeholder` 占位块：通用占位骨架，支持自定义尺寸与内容。
 - `dd-watermark` 水印：在页面/容器上叠加平铺水印，支持自定义内容与层级。
+- `dd-tab-pane` 标签内容面板：`dd-swipeable-tab` 的内容面板子组件（provide/inject 注册，`v-show` 切换 + 懒渲染），配合标签栏实现多面板切换。
 
 ### 💄 视觉调整
 
 - `dd-navbar` 新增大标题模式（`mode="large-title"`，滚动联动收缩）与磨砂压缩模式（`mode="frosted"`）。
+
+### 🚀 组件增强
+
+- `dd-tabbar` 新增 `round`（胶囊外壳，自动去顶线）、`floating`（悬浮留白 + 投影，安全区计入底部偏移）、`activeBg`（选中项整项托底底色），可还原悬浮胶囊式底部导航；不传则保持原贴边样式。
+- `dd-swipeable-tab` 对齐主流 Tabs 能力：options 支持对象化（`label` / `icon` / `badge` / `disabled`）；新增 `animated`（内容面板进入滑动过渡）、`swipeable`（手势左右切换）、`sticky` / `stickyOffset`（吸顶）、`lazyRender`（面板懒渲染）、`customStyle` / `customClass`；新增 `tab-click` 事件；并新增 `dd-tab-pane` 子组件承载内容面板。均为增量能力，默认值保持原有行为。
 
 ### 🎨 样式
 
@@ -34,7 +40,7 @@
 
 ### 📝 文档
 
-- 组件总数 110 → 116（新增 8、移除 2）；同步 `index.ts` / `llms.txt` / `README` 及文档站各计数。
+- 组件总数 110 → 117（新增 9、移除 2）；同步 `index.ts` / `llms.txt` / `README` 及文档站各计数。
 
 ---
 

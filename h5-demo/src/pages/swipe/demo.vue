@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="轮播" />
+  <dd-navbar title="轮播" />
   <view class="demo-page">
 
     <view class="demo-section">

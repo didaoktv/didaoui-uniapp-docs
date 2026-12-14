@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="购物车栏" />
+  <dd-navbar title="购物车栏" />
   <view class="demo-page">
 
     <!-- 场景切换 -->

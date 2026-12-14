@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="日期选择" />
+  <dd-navbar title="日期选择" />
   <view class="demo-page">
 
     <view class="demo-section">

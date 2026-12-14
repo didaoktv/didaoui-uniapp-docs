@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="遮罩层" />
+  <dd-navbar title="遮罩层" />
   <view class="demo-page">
 
     <view class="demo-section">

@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="键盘避让" />
+  <dd-navbar title="键盘避让" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">基础用法</text>
@@ -45,7 +45,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DdKeyboardAvoid, DdInput, DdButton, DdTopNavbar } from '@didaoktv/didaoui-uniapp'
+import { DdKeyboardAvoid, DdInput, DdButton } from '@didaoktv/didaoui-uniapp'
 
 const open = ref(false)
 const text = ref('')

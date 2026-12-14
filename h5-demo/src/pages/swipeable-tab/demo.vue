@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="可滑动标签" />
+  <dd-navbar title="可滑动标签" />
   <view class="demo-page">
 
     <view class="demo-section">

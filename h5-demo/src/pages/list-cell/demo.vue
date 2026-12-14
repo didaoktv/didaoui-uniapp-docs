@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="列表项" />
+  <dd-navbar title="列表项" />
   <view class="demo-page">
 
     <view class="demo-section">

@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="空状态" />
+  <dd-navbar title="空状态" />
   <view class="demo-page">
 
     <view class="demo-section">

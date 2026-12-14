@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="下拉菜单" />
+  <dd-navbar title="下拉菜单" />
   <view class="demo-page">
 
     <view class="demo-section">

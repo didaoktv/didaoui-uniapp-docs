@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="提交订单栏" />
+  <dd-navbar title="提交订单栏" />
   <view class="demo-page">
 
     <!-- 场景切换 -->

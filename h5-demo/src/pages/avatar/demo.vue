@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="头像" />
+  <dd-navbar title="头像" />
   <view class="demo-page">
 
     <!-- 基础用法 -->

@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="模态框" />
+  <dd-navbar title="模态框" />
   <view class="demo-page">
 
     <view class="demo-section">

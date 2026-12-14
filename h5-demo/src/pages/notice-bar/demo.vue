@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="通告栏" />
+  <dd-navbar title="通告栏" />
   <view class="demo-page">
 
     <view class="demo-section">
@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import { DdNoticeBar, DdTopNavbar } from '@didaoktv/didaoui-uniapp'
+import { DdNoticeBar } from '@didaoktv/didaoui-uniapp'
 
 function onClose() {
   uni.showToast({ title: '已关闭', icon: 'none' })

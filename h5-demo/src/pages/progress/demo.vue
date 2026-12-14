@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="进度条" />
+  <dd-navbar title="进度条" />
   <view class="demo-page">
 
     <view class="demo-section">

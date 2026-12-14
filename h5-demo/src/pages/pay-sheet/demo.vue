@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="收银台支付面板" />
+  <dd-navbar title="收银台支付面板" />
   <view class="demo-page">
 
     <view class="demo-section">

@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="页面骨架" />
+  <dd-navbar title="页面骨架" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">基础三段式</text>
@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { DdPage, DdButton, DdTopNavbar } from '@didaoktv/didaoui-uniapp'
+import { DdPage, DdButton } from '@didaoktv/didaoui-uniapp'
 
 function onBack() {
   uni.showToast({ title: '返回', icon: 'none' })

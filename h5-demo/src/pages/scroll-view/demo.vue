@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="滚动容器" />
+  <dd-navbar title="滚动容器" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">基础滚动</text>
@@ -43,7 +43,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DdScrollView, DdTopNavbar } from '@didaoktv/didaoui-uniapp'
+import { DdScrollView } from '@didaoktv/didaoui-uniapp'
 
 const items = ref(20)
 const refreshing = ref(false)

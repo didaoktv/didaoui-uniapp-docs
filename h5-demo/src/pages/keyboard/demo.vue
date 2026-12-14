@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="键盘" />
+  <dd-navbar title="键盘" />
   <view class="demo-page">
 
     <!-- dd-keyboard 弹出键盘：默认数字（含小数点） -->

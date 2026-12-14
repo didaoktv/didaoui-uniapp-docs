@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="套餐可选组" />
+  <dd-navbar title="套餐可选组" />
   <view class="demo-page">
 
     <!-- 基础用法：N 选 M + 加价 -->

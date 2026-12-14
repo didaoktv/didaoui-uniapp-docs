@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="状态栏占位" />
+  <dd-navbar title="状态栏占位" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">基础用法</text>
@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { DdStatusBar, DdTopNavbar } from '@didaoktv/didaoui-uniapp'
+import { DdStatusBar } from '@didaoktv/didaoui-uniapp'
 </script>
 
 <style scoped>

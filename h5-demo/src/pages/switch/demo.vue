@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="开关" />
+  <dd-navbar title="开关" />
   <view class="demo-page">
 
     <view class="demo-section">

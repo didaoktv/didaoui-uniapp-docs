@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="水印" />
+  <dd-navbar title="水印" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">页面级水印</text>
@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DdTopNavbar, DdSwitch, DdWatermark } from '@didaoktv/didaoui-uniapp'
+import { DdSwitch, DdWatermark } from '@didaoktv/didaoui-uniapp'
 
 const show = ref(true)
 const text = ref('帝到KTV')

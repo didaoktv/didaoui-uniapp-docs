@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="省市区选择" />
+  <dd-navbar title="省市区选择" />
   <view class="demo-page">
     <view class="demo-section">
       <text class="demo-title">基础用法 Basic</text>

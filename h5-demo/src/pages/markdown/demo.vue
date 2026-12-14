@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="Markdown 渲染" />
+  <dd-navbar title="Markdown 渲染" />
   <view class="demo-page">
 
     <!-- 基础语法 -->

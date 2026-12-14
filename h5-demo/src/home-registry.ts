@@ -65,7 +65,6 @@ export const homeSections: HomeSection[] = [
     title: '导航组件',
     // 页面结构流：顶部 → 内容标签 → 侧边 → 底部 → 滚动
     comps: [
-      { path: 'pages/top-navbar/demo', name: '顶部导航栏', en: 'TopNavbar' },
       { path: 'pages/segmented-tab/demo', name: '分段器', en: 'SegmentedTab' },
       { path: 'pages/swipeable-tab/demo', name: '可滑动标签', en: 'SwipeableTab' },
       { path: 'pages/dropdown-menu/demo', name: '下拉菜单', en: 'DropdownMenu' },

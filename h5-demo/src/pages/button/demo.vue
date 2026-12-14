@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="按钮" />
+  <dd-navbar title="按钮" />
   <view class="demo-page">
 
     <view class="demo-section">

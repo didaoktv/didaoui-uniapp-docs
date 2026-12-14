@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="复制" />
+  <dd-navbar title="复制" />
   <view class="demo-page">
 
     <!-- 基础复制 -->

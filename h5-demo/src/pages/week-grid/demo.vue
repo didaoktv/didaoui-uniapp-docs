@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="周视图排班网格" />
+  <dd-navbar title="周视图排班网格" />
   <view class="demo-page">
 
     <view class="demo-section">

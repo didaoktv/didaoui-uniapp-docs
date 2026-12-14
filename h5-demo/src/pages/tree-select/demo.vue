@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="分类选择" />
+  <dd-navbar title="分类选择" />
   <view class="demo-page">
 
     <!-- 基础单选 -->

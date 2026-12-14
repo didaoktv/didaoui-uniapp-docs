@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="级联选择器" />
+  <dd-navbar title="级联选择器" />
   <view class="demo-page">
 
     <!-- 基础两级行政区 -->

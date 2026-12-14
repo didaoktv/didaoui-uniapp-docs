@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="组件库图标" />
+  <dd-navbar title="组件库图标" />
   <view class="demo-page">
 
     <view class="demo-section">
@@ -49,7 +49,7 @@ const entries: Entry[] = [
   // 通用操作
   { name: 'arrow', group: '通用操作', comps: ['DdCell', 'DdListCell'] },
   { name: 'arrow-down', group: '通用操作', comps: ['DdCollapseItem', 'DdStatCard(trend=down)'] },
-  { name: 'arrow-left', group: '通用操作', comps: ['DdTopNavbar'] },
+  { name: 'arrow-left', group: '通用操作', comps: ['DdNavbar'] },
   { name: 'arrow-up', group: '通用操作', comps: ['DdStatCard(trend=up)'] },
   { name: 'back-top', group: '通用操作', comps: ['DdBacktop'] },
   { name: 'cross', group: '通用操作', comps: ['DdModal', 'DdInput', 'DdPopup', 'DdField', 'DdSearchBar', 'DdUpload', 'DdTag'] },

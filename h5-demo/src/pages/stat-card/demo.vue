@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="统计卡片" />
+  <dd-navbar title="统计卡片" />
   <view class="demo-page">
 
     <view class="demo-section">

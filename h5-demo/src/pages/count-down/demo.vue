@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="倒计时" />
+  <dd-navbar title="倒计时" />
   <view class="demo-page">
 
     <view class="demo-section">

@@ -1,5 +1,5 @@
 <template>
-  <dd-top-navbar title="输入框" />
+  <dd-navbar title="输入框" />
   <view class="demo-page">
 
     <view class="demo-section">

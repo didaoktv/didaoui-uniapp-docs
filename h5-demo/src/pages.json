@@ -141,13 +141,6 @@
       }
     },
     {
-      "path": "pages/top-navbar/demo",
-      "style": {
-        "navigationBarTitleText": "顶部导航栏 DdTopNavbar",
-        "navigationStyle": "custom"
-      }
-    },
-    {
       "path": "pages/segmented-tab/demo",
       "style": {
         "navigationBarTitleText": "分段器 DdSegmentedTab",

@@ -1,5 +1,5 @@
 ﻿<template>
-  <dd-top-navbar title="商品SKU" />
+  <dd-navbar title="商品SKU" />
   <view class="demo-page">
 
     <!-- 基础用法 -->
