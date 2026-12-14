@@ -11,6 +11,8 @@ export interface CompDef {
   en: string
   /** 新增组件的版本标记（如 v1.2.0），首页显示小徽标、文档站侧边栏拼在文本尾部 */
   ver?: string
+  /** 组件更新的版本标记（如 v3.0.0），文档站侧边栏显示「更新」徽标（优先于 ver） */
+  updated?: string
   /** 侧边栏中文名覆盖（仅当 name 与 en 重复导致拼接难看时用，如 Markdown） */
   sideName?: string
 }
@@ -30,7 +32,7 @@ export const homeSections: HomeSection[] = [
     comps: [
       { path: 'pages/form/demo', name: '表单', en: 'Form', ver: 'v1.2.0' },
       { path: 'pages/field/demo', name: '表单项', en: 'Field' },
-      { path: 'pages/input/demo', name: '输入框', en: 'Input' },
+      { path: 'pages/input/demo', name: '输入框', en: 'Input', updated: 'v3.0.0' },
       { path: 'pages/switch/demo', name: '开关', en: 'Switch' },
       { path: 'pages/checkbox/demo', name: '复选框', en: 'Checkbox' },
       { path: 'pages/checkbox-group/demo', name: '复选框组', en: 'CheckboxGroup', ver: 'v1.2.0' },
@@ -68,7 +70,7 @@ export const homeSections: HomeSection[] = [
       { path: 'pages/dropdown-menu/demo', name: '下拉菜单', en: 'DropdownMenu' },
       { path: 'pages/sidebar/demo', name: '侧边栏', en: 'Sidebar', ver: 'v1.4.0' },
       { path: 'pages/sidebar-item/demo', name: '侧边栏子项', en: 'SidebarItem', ver: 'v1.4.0' },
-      { path: 'pages/tabbar/demo', name: '标签栏', en: 'Tabbar' },
+      { path: 'pages/tabbar/demo', name: '标签栏', en: 'Tabbar', updated: 'v3.0.0' },
       { path: 'pages/backtop/demo', name: '回到顶部', en: 'Backtop' },
     ],
   },
@@ -101,7 +103,7 @@ export const homeSections: HomeSection[] = [
       { path: 'pages/badge/demo', name: '徽标', en: 'Badge' },
       { path: 'pages/avatar/demo', name: '头像', en: 'Avatar' },
       { path: 'pages/avatar-group/demo', name: '头像组', en: 'AvatarGroup', ver: 'v1.2.0' },
-      { path: 'pages/cell/demo', name: '单元格', en: 'Cell' },
+      { path: 'pages/cell/demo', name: '单元格', en: 'Cell', updated: 'v3.0.0' },
       { path: 'pages/cell-group/demo', name: '单元格分组', en: 'CellGroup' },
       { path: 'pages/fold/demo', name: '折叠容器', en: 'Fold', ver: 'v2.13.0' },
       { path: 'pages/image/demo', name: '图片', en: 'Image' },
@@ -114,7 +116,7 @@ export const homeSections: HomeSection[] = [
       { path: 'pages/steps/demo', name: '步骤条', en: 'Steps' },
       { path: 'pages/count-down/demo', name: '倒计时', en: 'CountDown' },
       { path: 'pages/skeleton/demo', name: '骨架屏', en: 'Skeleton' },
-      { path: 'pages/empty-state/demo', name: '空状态', en: 'EmptyState' },
+      { path: 'pages/empty-state/demo', name: '空状态', en: 'EmptyState', updated: 'v3.0.0' },
       { path: 'pages/stat-card/demo', name: '统计卡片', en: 'StatCard' },
       { path: 'pages/champion-card/demo', name: '冠军卡片', en: 'ChampionCard' },
       { path: 'pages/bill-detail/demo', name: '账单明细', en: 'BillDetail' },
@@ -139,8 +141,8 @@ export const homeSections: HomeSection[] = [
     comps: [
       { path: 'pages/portal/demo', name: '传送门', en: 'Portal', ver: 'v1.3.5' },
       { path: 'pages/overlay/demo', name: '遮罩层', en: 'Overlay' },
-      { path: 'pages/popup/demo', name: '弹出层', en: 'Popup' },
-      { path: 'pages/dialog/demo', name: '对话框', en: 'Dialog' },
+      { path: 'pages/popup/demo', name: '弹出层', en: 'Popup', updated: 'v3.0.0' },
+      { path: 'pages/dialog/demo', name: '对话框', en: 'Dialog', updated: 'v3.0.0' },
       { path: 'pages/popover/demo', name: '气泡菜单', en: 'Popover' },
       { path: 'pages/toast/demo', name: '轻提示', en: 'Toast' },
       { path: 'pages/loading/demo', name: '加载', en: 'Loading' },

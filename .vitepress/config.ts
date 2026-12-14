@@ -18,13 +18,27 @@ const viteAlias = existsSync(libEntry)
 // 豁免 icon-usage（check-md.mjs allowlist 的纯演示页，无对应 md）。
 const SIDEBAR_EXCLUDE = new Set(['icon-usage'])
 const compSlug = (path: string) => path.replace(/^pages\//, '').replace(/\/demo$/, '')
+
+// 徽标图标（内联 SVG，stroke 走 currentColor 随徽标文字色）：新增=加号，更新=刷新箭头
+const BADGE_ICON_NEW =
+  '<svg class="dd-ver-badge__icon" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+const BADGE_ICON_UPDATE =
+  '<svg class="dd-ver-badge__icon" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>'
+
+// 版本徽标：更新（updated）优先于新增（ver），两变体配色见 theme/custom.css
+function verBadge(c: { ver?: string; updated?: string }): string {
+  if (c.updated) return ` <span class="dd-ver-badge dd-ver-badge--update">${BADGE_ICON_UPDATE}${c.updated}</span>`
+  if (c.ver) return ` <span class="dd-ver-badge dd-ver-badge--new">${BADGE_ICON_NEW}${c.ver}</span>`
+  return ''
+}
+
 const componentSidebar = homeSections.map((s) => ({
   text: s.title,
   collapsed: false,
   items: s.comps
     .filter((c) => !SIDEBAR_EXCLUDE.has(compSlug(c.path)))
     .map((c) => ({
-      text: `<span class="dd-item-label">${c.en} ${c.sideName ?? c.name}</span>${c.ver ? ` <span class="dd-ver-badge">${c.ver}</span>` : ''}`,
+      text: `<span class="dd-item-label">${c.en} ${c.sideName ?? c.name}</span>${verBadge(c)}`,
       link: `/components/${compSlug(c.path)}`,
     })),
 }))
