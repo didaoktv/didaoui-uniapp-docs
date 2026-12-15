@@ -27,15 +27,6 @@
       </view>
     </view>
 
-    <!-- 暗色主题 -->
-    <view class="demo-section">
-      <text class="demo-title">暗色主题 theme="dark"</text>
-      <view class="md-card md-card--dark">
-        <dd-markdown :content="darkMd" theme="dark" />
-      </view>
-      <text class="demo-note">dark 主题下代码块/引用/链接自动切换为暗色配色</text>
-    </view>
-
     <!-- 链接点击 -->
     <view class="demo-section">
       <text class="demo-title">链接点击 linktap</text>
@@ -88,15 +79,6 @@ const tableMd = `### 包房价目表
 | 中包 | 6-12 人 | ￥198 |
 | 大包 | 12-20 人 | ￥288 |`
 
-const darkMd = `# 深夜欢唱模式
-
-- 22:00 后全场 **8 折**
-- 通宵场免费续唱一小时
-
-\`\`\`js
-const discount = price * 0.8
-\`\`\``
-
 const linkMd = `更多请访问 [帝到KTV 官网](https://didaoktv.com) 或 [组件文档](https://didaoktv.com)`
 </script>
 
@@ -106,9 +88,5 @@ const linkMd = `更多请访问 [帝到KTV 官网](https://didaoktv.com) 或 [�
 .md-card {
   border-radius: 12rpx;
   overflow: hidden;
-}
-
-.md-card--dark {
-  border: 1px solid var(--dd-surface-container);
 }
 </style>

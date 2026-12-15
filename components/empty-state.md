@@ -1,10 +1,10 @@
 # 空状态 DdEmptyState
 
-> Emoji 文本图标（120rpx，无 SVG——小程序兼容）配 float 浮动动画，type 驱动的标题/按钮文案默认值（titleMap/buttonTextMap），金色渐变胶囊 CTA（圆角 var(--radius-full)），所有插槽可覆盖。传入 `status` 时切换为结果页样式（语义色图标圆），吸收原 DdResult。
+> 圆形托底图标（160rpx，dd-icon 字形，无 SVG——小程序兼容），type 驱动的标题/按钮文案默认值（titleMap/buttonTextMap），主色实心胶囊 CTA（圆角 var(--radius-full)），所有插槽可覆盖。传入 `status` 时切换为结果页样式（语义 400 色图标），吸收原 DdResult。
 
 ## 介绍
 
-DdEmptyState 用于列表为空、搜索无结果、加载失败、网络异常等场景的占位提示。通过 `type` 选择四种语义状态，组件内置对应的默认标题与按钮文案，也可通过 props 或插槽完全覆盖。图标使用 emoji 文本而非 SVG，保证小程序兼容性；提供 image/title/description/button/bottom 五个插槽供自定义。传入 `status`（success/error/warning/info）时渲染结果页样式的语义色图标圆，用于支付结果、操作成败等反馈场景（吸收原 DdResult）。
+DdEmptyState 用于列表为空、搜索无结果、加载失败、网络异常等场景的占位提示。通过 `type` 选择四种语义状态，组件内置对应的默认标题与按钮文案，也可通过 props 或插槽完全覆盖。图标使用 dd-icon 内置字形（160rpx 圆形托底，无 SVG 插画），保证小程序兼容性；提供 image/title/description/button/bottom 五个插槽供自定义。传入 `status`（success/error/warning/info）时渲染结果页样式的语义色图标，用于支付结果、操作成败等反馈场景（吸收原 DdResult）。
 
 ## 代码演示
 
@@ -63,7 +63,7 @@ function onRetry() {
 <template>
   <dd-empty-state
     type="no-result"
-    icon="🔍"
+    icon="search"
     title="没有找到歌曲"
     description="换个关键词试试"
     button-text="重新搜索"
@@ -76,7 +76,7 @@ function onRetry() {
 
 ### 结果态（status）
 
-传入 `status`（success / error / warning / info）渲染结果页样式的语义色图标圆，适合支付结果、提交反馈等场景（吸收原 DdResult，`status` 语义与原 `dd-result` 一致）。
+传入 `status`（success / error / warning / info）渲染结果页样式的语义色图标，适合支付结果、提交反馈等场景（吸收原 DdResult，`status` 语义与原 `dd-result` 一致）。
 
 :::demo
 <DemoBlock>
@@ -98,8 +98,8 @@ function onRetry() {
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | type | 空状态类型 | `'no-data' \| 'no-result' \| 'error' \| 'network'` | `'no-data'` |
-| status | 结果态（设置后渲染语义色图标圆，替代 emoji） | `'' \| 'success' \| 'error' \| 'warning' \| 'info'` | `''` |
-| icon | 图标 emoji 文本 | `string` | `'🎤'` |
+| status | 结果态（设置后渲染语义色图标，替代默认图标） | `'' \| 'success' \| 'error' \| 'warning' \| 'info'` | `''` |
+| icon | 图标名（dd-icon 图标名） | `string` | `'music'` |
 | title | 标题文案（为空时取 type 对应默认值） | `string` | `''` |
 | description | 描述文案 | `string` | `''` |
 | buttonText | 按钮文案（为空时取 type 对应默认值） | `string` | `''` |
@@ -124,7 +124,7 @@ type 对应默认文案：
 
 | 名称 | 说明 |
 |------|------|
-| image | 自定义图标区域（覆盖默认 emoji） |
+| image | 自定义图标区域（覆盖默认图标） |
 | title | 自定义标题 |
 | description | 自定义描述 |
 | button | 自定义按钮区域 |
@@ -140,7 +140,7 @@ type 对应默认文案：
 
 ::: warning 注意事项
 - 不要只显示图标不配文字。
-- 不要期待 SVG 插画——为小程序兼容使用 emoji 文本。
+- 不要期待 SVG 插画——为小程序兼容使用 dd-icon 字形。
 - 不要在同一屏幕堆叠多个空状态。
 - 描述文案不超过 3 行（max-width 560rpx）。
 :::

@@ -4,7 +4,7 @@
 
 ## 介绍
 
-DdDialog 是通用对话框，通过 `v-model` 控制显隐，`title` / `message` 配置内容。提供 default（分隔线按钮）与 round-button（堆叠胶囊按钮）两种主题。`placement="bottom"` 切换为底部上滑面板（自带拖拽把手 + 安全区适配，吸收原 DdModal bottom-sheet）；`iconType` 设置语义图标后转为告警式（112rpx 渐变图标圆 + 横向胶囊按钮，吸收原 DdAlert）。为兼容小程序，未使用 Teleport，采用页面级 fixed 定位。默认仅显示确认按钮，可开启取消按钮形成双按钮组合。当不传 `message` 时，body 区域渲染 default 插槽，支持自定义内容；`header`/`footer` 插槽可自定义头部与底部操作区。
+DdDialog 是通用对话框，通过 `v-model` 控制显隐，`title` / `message` 配置内容。提供 default（分隔线按钮）与 round-button（堆叠胶囊按钮）两种主题。`placement="bottom"` 切换为底部上滑面板（自带拖拽把手 + 安全区适配，吸收原 DdModal bottom-sheet）；`iconType` 设置语义图标后转为告警式（112rpx 语义图标 + 横向胶囊按钮，吸收原 DdAlert）。为兼容小程序，未使用 Teleport，采用页面级 fixed 定位。默认仅显示确认按钮，可开启取消按钮形成双按钮组合。当不传 `message` 时，body 区域渲染 default 插槽，支持自定义内容；`header`/`footer` 插槽可自定义头部与底部操作区。
 
 ## 代码演示
 
@@ -124,7 +124,7 @@ const show = ref(false)
 
 ### 语义告警（iconType）
 
-`icon-type` 设置后卡片转为告警式：112rpx 渐变图标圆 + 横向胶囊按钮。五种语义：info / success / warning / error / confirm。
+`icon-type` 设置后卡片转为告警式：112rpx 语义图标 + 横向胶囊按钮。五种语义：info / success / warning / error / confirm。
 
 :::demo
 <DemoBlock>
@@ -206,7 +206,7 @@ const show = ref(false)
 | message | 文案（为空时渲染 default 插槽） | `string` | `''` |
 | theme | 主题：default 分隔线按钮 / round-button 胶囊按钮 | `'default' \| 'round-button'` | `'default'` |
 | placement | 展示位置：center 居中卡片 / bottom 底部上滑面板 | `'center' \| 'bottom'` | `'center'` |
-| iconType | 语义图标（设置后转告警式：图标圆 + 胶囊按钮） | `'' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'confirm'` | `''` |
+| iconType | 语义图标（设置后转告警式：图标 + 胶囊按钮） | `'' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'confirm'` | `''` |
 | showClose | 是否显示右上角关闭按钮 | `boolean` | `false` |
 | showConfirmButton | 是否显示确认按钮 | `boolean` | `true` |
 | showCancelButton | 是否显示取消按钮 | `boolean` | `false` |

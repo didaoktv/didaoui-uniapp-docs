@@ -4,7 +4,7 @@
 
 ## 介绍
 
-DdMarkdown 将 Markdown 字符串解析为 HTML 后交给 [DdParse](./parse.md) 渲染，多端表现一致。`showLineNumber` 为代码块添加行号；`theme` 支持 `light` / `dark` 两套排版；图片点击预览、链接点击等行为与 `dd-parse` 一致并透传相关事件。
+DdMarkdown 将 Markdown 字符串解析为 HTML 后交给 [DdParse](./parse.md) 渲染，多端表现一致。`showLineNumber` 为代码块添加行号；配色跟随全局 `.light` / `.dark` 主题类自动切换；图片点击预览、链接点击等行为与 `dd-parse` 一致并透传相关事件。
 
 ## 代码演示
 
@@ -33,14 +33,14 @@ const md = `
 </DemoBlock>
 :::
 
-### 代码块行号 + 暗色主题
+### 代码块行号 showLineNumber
 
 :::demo
 <DemoBlock>
 
 ```vue
 <template>
-  <dd-markdown :content="md" theme="dark" :show-line-number="true" />
+  <dd-markdown :content="md" :show-line-number="true" />
 </template>
 
 <script setup lang="ts">
@@ -67,7 +67,6 @@ console.log(room.no)
 | copyLink | 是否允许外部链接被点击时自动复制 | `boolean` | `true` |
 | domain | 主域名，用于处理相对链接 | `string` | `''` |
 | showLineNumber | 是否显示代码块行号 | `boolean` | `false` |
-| theme | 主题样式，`light` / `dark` | `string` | `'light'` |
 
 ### Events
 
@@ -86,7 +85,7 @@ console.log(room.no)
 
 ::: tip 最佳实践
 - 帮助中心、更新公告等由 Markdown 维护的内容直接渲染，省去 HTML 拼接。
-- 暗色 APP 内使用 `theme="dark"` 保证代码块可读性。
+- 明暗配色跟随全局 `.light` / `.dark` 主题类，无需单独设置。
 :::
 
 ::: warning 注意事项

@@ -4,7 +4,7 @@
 
     <view class="demo-section">
       <text class="demo-title">Podium 领奖台</text>
-      <view class="demo-row">
+      <view class="champ-podium">
         <dd-champion-card variant="podium" :rank="2" name="张三" score="9280" style="flex:1" />
         <dd-champion-card variant="podium" :rank="1" name="李四" score="12500" style="flex:1" />
         <dd-champion-card variant="podium" :rank="3" name="王五" score="7650" style="flex:1" />
@@ -34,9 +34,9 @@
 
     <view class="demo-section">
       <text class="demo-title">不同排名 Ranks</text>
-      <view class="demo-row">
-        <dd-champion-card variant="podium" :rank="1" name="冠军" score="10000" style="flex:1" />
+      <view class="champ-podium">
         <dd-champion-card variant="podium" :rank="2" name="亚军" score="8000" style="flex:1" />
+        <dd-champion-card variant="podium" :rank="1" name="冠军" score="10000" style="flex:1" />
         <dd-champion-card variant="podium" :rank="3" name="季军" score="6000" style="flex:1" />
       </view>
     </view>
@@ -61,4 +61,9 @@ function onClick(e){ showToast('点击排名: ' + e.rank) }
 
 <style scoped>
 .demo-page { }
+.champ-podium {
+  display: flex;
+  align-items: flex-end;
+  gap: 16rpx;
+}
 </style>

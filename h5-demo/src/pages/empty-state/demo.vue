@@ -4,11 +4,21 @@
 
     <view class="demo-section">
       <text class="demo-title">类型 Type</text>
-      <view class="empty-grid">
+      <view class="empty-grid empty-grid--single">
         <dd-empty-state type="no-data" />
         <dd-empty-state type="no-result" />
         <dd-empty-state type="error" />
         <dd-empty-state type="network" />
+      </view>
+    </view>
+
+    <view class="demo-section">
+      <text class="demo-title">结果态 Status</text>
+      <view class="empty-grid">
+        <dd-empty-state status="success" title="支付成功" :show-button="false" />
+        <dd-empty-state status="error" title="支付失败" description="余额不足" :show-button="false" />
+        <dd-empty-state status="warning" title="待确认" description="请确认后继续" :show-button="false" />
+        <dd-empty-state status="info" title="处理中" description="请稍候" :show-button="false" />
       </view>
     </view>
 
@@ -61,5 +71,6 @@ function tip(m){ showToast(m) }
 <style scoped>
 .demo-page { }
 .empty-grid{display:grid;grid-template-columns:1fr 1fr;gap:20rpx;}
-.empty-slot-icon{line-height:1;display:flex;align-items:center;justify-content:center;}
+.empty-grid--single{grid-template-columns:1fr;}
+.empty-slot-icon{line-height:1;display:flex;align-items:center;justify-content:center;width:160rpx;height:160rpx;border-radius:50%;background:var(--dd-surface-container-high);}
 </style>

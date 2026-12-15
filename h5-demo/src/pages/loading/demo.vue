@@ -3,8 +3,12 @@
   <view class="demo-page">
 
     <view class="demo-section">
-      <text class="demo-title">Type — Spinner / Dots / Pulse</text>
+      <text class="demo-title">Type — Circular / Spinner / Dots / Pulse</text>
       <view class="demo-row">
+        <view class="demo-col" style="align-items:center">
+          <dd-loading type="circular" />
+          <text class="demo-note">Circular</text>
+        </view>
         <view class="demo-col" style="align-items:center">
           <dd-loading type="spinner" />
           <text class="demo-note">Spinner</text>
@@ -24,15 +28,15 @@
       <text class="demo-title">Size — SM / MD / LG</text>
       <view class="demo-row">
         <view class="demo-col" style="align-items:center">
-          <dd-loading type="spinner" size="sm" />
+          <dd-loading type="circular" size="sm" />
           <text class="demo-note">SM</text>
         </view>
         <view class="demo-col" style="align-items:center">
-          <dd-loading type="spinner" size="md" />
+          <dd-loading type="circular" size="md" />
           <text class="demo-note">MD</text>
         </view>
         <view class="demo-col" style="align-items:center">
-          <dd-loading type="spinner" size="lg" />
+          <dd-loading type="circular" size="lg" />
           <text class="demo-note">LG</text>
         </view>
       </view>
@@ -41,21 +45,21 @@
     <view class="demo-section">
       <text class="demo-title">Size × Type 组合</text>
       <view class="demo-row">
-        <dd-loading type="spinner" size="sm" text="小" />
+        <dd-loading type="circular" size="sm" text="小" />
         <dd-loading type="dots" size="md" text="中" />
         <dd-loading type="pulse" size="lg" text="大" />
       </view>
       <view class="demo-row" style="margin-top:20rpx">
         <dd-loading type="dots" size="sm" />
         <dd-loading type="pulse" size="sm" />
-        <dd-loading type="spinner" size="lg" />
+        <dd-loading type="circular" size="lg" />
       </view>
     </view>
 
     <view class="demo-section">
       <text class="demo-title">Color — 自定义颜色</text>
       <view class="demo-row">
-        <dd-loading type="spinner" color="#F5A623" />
+        <dd-loading type="circular" color="#F5A623" />
         <dd-loading type="dots" color="var(--dd-accent)" />
         <dd-loading type="pulse" color="#E53935" />
       </view>
@@ -64,7 +68,7 @@
     <view class="demo-section">
       <text class="demo-title">Text — 文字提示</text>
       <view class="demo-row">
-        <dd-loading type="spinner" text="加载中..." />
+        <dd-loading type="circular" text="加载中..." />
         <dd-loading type="dots" text="请稍候" />
         <dd-loading type="pulse" text="处理中" />
       </view>
